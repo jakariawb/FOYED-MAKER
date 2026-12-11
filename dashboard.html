@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Foyed Maker | Document & CV Management</title>
+  <meta name="description" content="Manage your CVs, letters, invoices, agreements, and downloads inside the Foyed Maker user dashboard.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Main Application Script (Tailwind Config) -->
+  <script src="js/main.js"></script>
+  <!-- Scroll Reveal & Interactive Motion Controller -->
+  <script src="js/motion.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- High-Performance Motion & Animation System -->
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen">
+
+  <!-- ======================================================== -->
+  <!-- MOBILE SIDEBAR OVERLAY                                   -->
+  <!-- ======================================================== -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+
+  <!-- ======================================================== -->
+  <!-- FIXED SIDEBAR (LEFT)                                     -->
+  <!-- ======================================================== -->
+  <aside id="dashboard-sidebar" class="fixed top-0 bottom-0 left-0 w-64 bg-white border-r border-slate-200 z-50 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-sm">
+    
+    <!-- Top: Logo & Navigation Menu -->
+    <div class="p-6">
+      <!-- Brand Logo -->
+      <div class="flex items-center justify-between mb-8">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-purple-600 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition">
+            <i class="fa-solid fa-file-pen text-base"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-black tracking-tight text-slate-900">
+              Foyed<span class="text-brand-600">Maker</span>
+            </span>
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider -mt-1">Dashboard</span>
+          </div>
+        </a>
+
+        <!-- Mobile Close Button -->
+        <button id="close-sidebar-btn" class="lg:hidden w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Section Label -->
+      <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-3 px-3">
+        Workspace Menu
+      </p>
+
+      <!-- Sidebar Navigation Links (Overview, My Documents, My CVs, Downloads, Profile Settings) -->
+      <nav class="space-y-1.5" id="sidebar-nav">
+        <!-- 1. Overview -->
+        <a href="#overview" data-view="overview" class="sidebar-nav-link active flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm bg-brand-50 text-brand-700 transition group">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-gauge-high text-brand-600 w-5 text-center"></i>
+            <span>Overview</span>
+          </div>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
+        </a>
+
+        <!-- 2. My Documents -->
+        <a href="#documents" data-view="documents" class="sidebar-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition group">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-folder-open text-slate-400 group-hover:text-brand-600 w-5 text-center transition"></i>
+            <span>My Documents</span>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full" id="badge-total-docs">6</span>
+        </a>
+
+        <!-- 3. My CVs -->
+        <a href="#cvs" data-view="cvs" class="sidebar-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition group">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-address-card text-slate-400 group-hover:text-brand-600 w-5 text-center transition"></i>
+            <span>My CVs</span>
+          </div>
+          <span class="text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">2 Active</span>
+        </a>
+
+        <!-- 4. Downloads -->
+        <a href="#downloads" data-view="downloads" class="sidebar-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition group">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-cloud-arrow-down text-slate-400 group-hover:text-brand-600 w-5 text-center transition"></i>
+            <span>Downloads</span>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">18</span>
+        </a>
+
+        <!-- 5. Profile Settings -->
+        <a href="#settings" data-view="settings" class="sidebar-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition group">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-gear text-slate-400 group-hover:text-brand-600 w-5 text-center transition"></i>
+            <span>Profile Settings</span>
+          </div>
+        </a>
+
+        <!-- Template Library Link -->
+        <a href="templates.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition group">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-layer-group text-slate-400 group-hover:text-brand-600 w-5 text-center transition"></i>
+            <span>Template Library</span>
+          </div>
+          <span class="text-[10px] font-semibold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">New</span>
+        </a>
+
+        <!-- Maker Tools Group -->
+        <div class="pt-2 border-t border-slate-100">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-3.5 block mb-1">Maker Engines</span>
+          <a href="cv-maker.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-id-card text-brand-600 w-5 text-center"></i>
+            <span>CV & Resume Maker</span>
+          </a>
+          <a href="letter-maker.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-purple-600 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-envelope-open-text text-purple-600 w-5 text-center"></i>
+            <span>Letter & Application</span>
+          </a>
+          <a href="invoice-maker.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-cyan-600 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-file-invoice-dollar text-cyan-600 w-5 text-center"></i>
+            <span>Invoice & Receipt</span>
+          </a>
+        </div>
+
+        <!-- Bonus: Return to Homepage -->
+        <div class="pt-2 border-t border-slate-100">
+          <a href="index.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-brand-600 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-arrow-left text-slate-400 w-5 text-center"></i>
+            <span>Back to Homepage</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Bottom: Plan Usage Card & User Profile Bar -->
+    <div class="p-4 border-t border-slate-200/80 space-y-3 bg-slate-50/60">
+      
+      <!-- Mini Usage Widget -->
+      <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+          <span>Pro Plan</span>
+          <span class="text-brand-600">6 / 50 Docs</span>
+        </div>
+        <!-- Progress bar -->
+        <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+          <div class="bg-gradient-to-r from-brand-600 to-purple-600 h-1.5 rounded-full w-[15%]"></div>
+        </div>
+        <p class="text-[10px] text-slate-400">Unlimited PDF & Word exports</p>
+      </div>
+
+      <!-- User Info & Logout -->
+      <div class="flex items-center justify-between px-2 pt-1">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 text-white font-black text-xs flex items-center justify-center shadow">
+            JD
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-xs font-extrabold text-slate-800 truncate">John Doe</p>
+            <p class="text-[10px] text-slate-400 truncate">john@foyed.com</p>
+          </div>
+        </div>
+        <a href="login.html" title="Log Out" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
+          <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+        </a>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- MAIN CONTENT AREA (RIGHT)                                -->
+  <!-- ======================================================== -->
+  <div class="lg:pl-64 flex flex-col min-h-screen">
+    
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 glossy-navbar px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      
+      <!-- Left: Mobile Menu Trigger & Search Bar -->
+      <div class="flex items-center gap-3 sm:gap-4 flex-1">
+        <!-- Mobile Sidebar Toggle -->
+        <button id="open-sidebar-btn" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition focus:outline-none">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+
+        <!-- Search Bar -->
+        <div class="relative max-w-md w-full">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Search documents, CVs, invoices..." 
+            class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-brand-500 rounded-xl transition focus:outline-none text-slate-700 placeholder:text-slate-400"
+          >
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons & Notification -->
+      <div class="flex items-center gap-3">
+        <!-- Notification Bell -->
+        <button class="relative w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="Notifications">
+          <i class="fa-regular fa-bell text-sm"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+        </button>
+
+        <!-- Primary CTA: Create New Document Dropdown -->
+        <div class="relative group">
+          <button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-700 hover:to-purple-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-brand-500/25 transition">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span class="hidden sm:inline">New Document</span>
+            <i class="fa-solid fa-chevron-down text-[10px] ml-0.5"></i>
+          </button>
+          <div class="absolute right-0 top-full pt-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 w-56 z-50">
+            <div class="glass-panel p-2 rounded-2xl shadow-xl border border-slate-200 bg-white space-y-1 text-xs">
+              <a href="cv-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-brand-50 text-slate-700 hover:text-brand-600 font-bold transition">
+                <i class="fa-solid fa-id-card text-brand-600 w-4"></i>
+                <span>CV / Resume</span>
+              </a>
+              <a href="letter-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-purple-50 text-slate-700 hover:text-purple-600 font-bold transition">
+                <i class="fa-solid fa-envelope-open-text text-purple-600 w-4"></i>
+                <span>Formal Letter</span>
+              </a>
+              <a href="invoice-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-cyan-50 text-slate-700 hover:text-cyan-600 font-bold transition">
+                <i class="fa-solid fa-file-invoice-dollar text-cyan-600 w-4"></i>
+                <span>Invoice / Receipt</span>
+              </a>
+              <div class="border-t border-slate-100 pt-1 mt-1">
+                <a href="templates.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 text-slate-500 hover:text-slate-900 font-medium transition">
+                  <i class="fa-solid fa-layer-group text-slate-400 w-4"></i>
+                  <span>All Templates</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- Main Scrollable Dashboard Content -->
+    <main class="flex-1 p-4 sm:p-8 space-y-8 max-w-7xl w-full mx-auto">
+      
+      <!-- Welcome Banner with Color Layer -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-900 via-indigo-900 to-slate-900 p-6 sm:p-8 text-white shadow-xl">
+        <!-- Ambient decorative blur -->
+        <div class="absolute -right-10 -top-10 w-64 h-64 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-10 w-64 h-64 bg-purple-500/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-200 text-[11px] font-bold border border-white/10 backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Pro Account Active
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight">
+              Welcome back, Johnathan! 👋
+            </h1>
+            <p class="text-indigo-200 text-xs sm:text-sm max-w-xl">
+              You have created 6 documents this month. Easily edit, duplicate, or export your CVs, letters, and invoices anytime.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <a href="index.html#popular-tools" class="px-5 py-2.5 rounded-xl bg-white text-brand-700 hover:bg-brand-50 font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Launch Maker</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Row -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        
+        <!-- Stat 1: Total Docs -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Docs</p>
+            <h3 class="text-2xl font-black text-slate-800 mt-1" id="stat-total-docs">6</h3>
+            <span class="text-[11px] font-bold text-emerald-600 flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-arrow-trend-up text-[10px]"></i> +2 this week
+            </span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-folder"></i>
+          </div>
+        </div>
+
+        <!-- Stat 2: Active CVs -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active CVs</p>
+            <h3 class="text-2xl font-black text-slate-800 mt-1">2</h3>
+            <span class="text-[11px] font-bold text-brand-600 flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-circle-check text-[10px]"></i> ATS Optimized
+            </span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-id-badge"></i>
+          </div>
+        </div>
+
+        <!-- Stat 3: Total Downloads -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Downloads</p>
+            <h3 class="text-2xl font-black text-slate-800 mt-1">18</h3>
+            <span class="text-[11px] font-bold text-purple-600 flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-file-pdf text-[10px]"></i> PDF & DOCX
+            </span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-download"></i>
+          </div>
+        </div>
+
+        <!-- Stat 4: Subscription Plan -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Plan Status</p>
+            <h3 class="text-2xl font-black text-slate-800 mt-1">Pro</h3>
+            <span class="text-[11px] font-bold text-cyan-600 flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-infinity text-[10px]"></i> Unlimited Access
+            </span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- RECENTLY CREATED DOCUMENTS SECTION (GRID)                -->
+      <!-- ======================================================== -->
+      <section class="space-y-6">
+        
+        <!-- Section Header & Filter Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+              <span>Recently Created Documents</span>
+              <span class="text-xs font-bold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full" id="visible-docs-count">6 items</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Edit, download in PDF/Word, or manage your recent files.</p>
+          </div>
+
+          <!-- Document Category Filter Tabs -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="doc-type-filters">
+            <button class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white transition whitespace-nowrap" data-filter="all">
+              All Docs
+            </button>
+            <button class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap" data-filter="cv">
+              CVs & Resumes
+            </button>
+            <button class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap" data-filter="invoice">
+              Invoices
+            </button>
+            <button class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap" data-filter="letter">
+              Letters
+            </button>
+            <button class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap" data-filter="agreement">
+              Agreements
+            </button>
+          </div>
+        </div>
+
+        <!-- Documents Grid -->
+        <div id="documents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1: Senior Product Designer CV -->
+          <div class="doc-card motion-card-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group" data-category="cv" data-id="doc-1">
+            <div class="space-y-4">
+              <!-- Top Row: Icon, Tool Badge, Last edited -->
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-brand-600 flex items-center justify-center text-lg font-bold group-hover:scale-105 transition">
+                  <i class="fa-solid fa-id-card"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 text-brand-700 border border-indigo-200">
+                    CV Maker
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    ATS 98%
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-600 transition truncate doc-title">
+                  Senior Product Designer CV
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-1">
+                  Template: Modern Executive • 2 Pages
+                </p>
+              </div>
+
+              <!-- Meta specs -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span class="flex items-center gap-1">
+                  <i class="fa-regular fa-clock text-slate-400"></i> Updated 2h ago
+                </span>
+                <span class="font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                  PDF / DOCX
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Edit, Download, Delete -->
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="cv-maker.html" class="btn-edit flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+                <span>Edit</span>
+              </a>
+
+              <button class="btn-download py-2 px-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm shadow-brand-500/20 transition flex items-center justify-center gap-1.5" data-filename="Senior_Product_Designer_CV.pdf">
+                <i class="fa-solid fa-download text-[11px]"></i>
+                <span>Download</span>
+              </button>
+
+              <button class="btn-delete w-9 h-9 rounded-xl hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 hover:border-rose-200 transition flex items-center justify-center" title="Delete Document" data-doc-title="Senior Product Designer CV" data-target="doc-1">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Acme Corp Web Dev Invoice -->
+          <div class="doc-card motion-card-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group" data-category="invoice" data-id="doc-2">
+            <div class="space-y-4">
+              <!-- Top Row -->
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg font-bold group-hover:scale-105 transition">
+                  <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-teal-50 text-teal-700 border border-teal-200">
+                    Invoice Maker
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                    ৳ 45,000
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-teal-600 transition truncate doc-title">
+                  Invoice #INV-2026-084
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-1">
+                  Client: Acme Tech Ltd • Web Dev Project
+                </p>
+              </div>
+
+              <!-- Meta specs -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span class="flex items-center gap-1">
+                  <i class="fa-regular fa-clock text-slate-400"></i> Updated Yesterday
+                </span>
+                <span class="font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                  PDF / Print
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Edit, Download, Delete -->
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="index.html#invoice-maker" class="btn-edit flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+                <span>Edit</span>
+              </a>
+
+              <button class="btn-download py-2 px-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm shadow-teal-500/20 transition flex items-center justify-center gap-1.5" data-filename="Invoice_INV-2026-084.pdf">
+                <i class="fa-solid fa-download text-[11px]"></i>
+                <span>Download</span>
+              </button>
+
+              <button class="btn-delete w-9 h-9 rounded-xl hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 hover:border-rose-200 transition flex items-center justify-center" title="Delete Document" data-doc-title="Invoice #INV-2026-084" data-target="doc-2">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: Formal Job Application Letter -->
+          <div class="doc-card motion-card-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group" data-category="letter" data-id="doc-3">
+            <div class="space-y-4">
+              <!-- Top Row -->
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg font-bold group-hover:scale-105 transition">
+                  <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200">
+                    Letter Maker
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-purple-600 transition truncate doc-title">
+                  Tech Lead Job Application
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-1">
+                  Recipient: HR Director, Grameen Solutions
+                </p>
+              </div>
+
+              <!-- Meta specs -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span class="flex items-center gap-1">
+                  <i class="fa-regular fa-clock text-slate-400"></i> Updated 3 days ago
+                </span>
+                <span class="font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                  DOCX / PDF
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Edit, Download, Delete -->
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="index.html#letter-maker" class="btn-edit flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-purple-50 hover:text-purple-700 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+                <span>Edit</span>
+              </a>
+
+              <button class="btn-download py-2 px-3.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm shadow-purple-500/20 transition flex items-center justify-center gap-1.5" data-filename="Job_Application_Letter.pdf">
+                <i class="fa-solid fa-download text-[11px]"></i>
+                <span>Download</span>
+              </button>
+
+              <button class="btn-delete w-9 h-9 rounded-xl hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 hover:border-rose-200 transition flex items-center justify-center" title="Delete Document" data-doc-title="Tech Lead Job Application" data-target="doc-3">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4: House Rent Agreement 2026 -->
+          <div class="doc-card motion-card-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group" data-category="agreement" data-id="doc-4">
+            <div class="space-y-4">
+              <!-- Top Row -->
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg font-bold group-hover:scale-105 transition">
+                  <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-50 text-amber-700 border border-amber-200">
+                    Agreement Maker
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-amber-600 transition truncate doc-title">
+                  House Rent Tenancy Agreement
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-1">
+                  Premises: Dhanmondi 27, Dhaka • 1 Year Term
+                </p>
+              </div>
+
+              <!-- Meta specs -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span class="flex items-center gap-1">
+                  <i class="fa-regular fa-clock text-slate-400"></i> Updated 5 days ago
+                </span>
+                <span class="font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                  DOCX Draft
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Edit, Download, Delete -->
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="index.html#popular-tools" class="btn-edit flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+                <span>Edit</span>
+              </a>
+
+              <button class="btn-download py-2 px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm shadow-amber-500/20 transition flex items-center justify-center gap-1.5" data-filename="Rent_Agreement_2026.docx">
+                <i class="fa-solid fa-download text-[11px]"></i>
+                <span>Download</span>
+              </button>
+
+              <button class="btn-delete w-9 h-9 rounded-xl hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 hover:border-rose-200 transition flex items-center justify-center" title="Delete Document" data-doc-title="House Rent Tenancy Agreement" data-target="doc-4">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 5: Academic & Research CV -->
+          <div class="doc-card motion-card-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group" data-category="cv" data-id="doc-5">
+            <div class="space-y-4">
+              <!-- Top Row -->
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-brand-600 flex items-center justify-center text-lg font-bold group-hover:scale-105 transition">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 text-brand-700 border border-indigo-200">
+                    CV Maker
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                    Scholar
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-600 transition truncate doc-title">
+                  Graduate Academic CV
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-1">
+                  Template: Europass Academic • Publications
+                </p>
+              </div>
+
+              <!-- Meta specs -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span class="flex items-center gap-1">
+                  <i class="fa-regular fa-clock text-slate-400"></i> Updated 1 week ago
+                </span>
+                <span class="font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                  PDF
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Edit, Download, Delete -->
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="cv-maker.html" class="btn-edit flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+                <span>Edit</span>
+              </a>
+
+              <button class="btn-download py-2 px-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm shadow-brand-500/20 transition flex items-center justify-center gap-1.5" data-filename="Graduate_Academic_CV.pdf">
+                <i class="fa-solid fa-download text-[11px]"></i>
+                <span>Download</span>
+              </button>
+
+              <button class="btn-delete w-9 h-9 rounded-xl hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 hover:border-rose-200 transition flex items-center justify-center" title="Delete Document" data-doc-title="Graduate Academic CV" data-target="doc-5">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 6: Office Leave Application -->
+          <div class="doc-card motion-card-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between group" data-category="letter" data-id="doc-6">
+            <div class="space-y-4">
+              <!-- Top Row -->
+              <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg font-bold group-hover:scale-105 transition">
+                  <i class="fa-solid fa-calendar-day"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200">
+                    Letter Maker
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-purple-600 transition truncate doc-title">
+                  Medical Leave Application
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-1">
+                  Format: Corporate Formal • 5 Days Leave
+                </p>
+              </div>
+
+              <!-- Meta specs -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span class="flex items-center gap-1">
+                  <i class="fa-regular fa-clock text-slate-400"></i> Updated 2 weeks ago
+                </span>
+                <span class="font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                  DOCX
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Edit, Download, Delete -->
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a href="index.html#letter-maker" class="btn-edit flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-purple-50 hover:text-purple-700 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+                <span>Edit</span>
+              </a>
+
+              <button class="btn-download py-2 px-3.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm shadow-purple-500/20 transition flex items-center justify-center gap-1.5" data-filename="Medical_Leave_Application.docx">
+                <i class="fa-solid fa-download text-[11px]"></i>
+                <span>Download</span>
+              </button>
+
+              <button class="btn-delete w-9 h-9 rounded-xl hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 hover:border-rose-200 transition flex items-center justify-center" title="Delete Document" data-doc-title="Medical Leave Application" data-target="doc-6">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- No Documents State (Hidden by default, shown if search yields no results) -->
+        <div id="no-docs-state" class="hidden bg-white rounded-3xl p-12 text-center border border-dashed border-slate-200 space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-2xl">
+            <i class="fa-regular fa-folder-open"></i>
+          </div>
+          <h4 class="text-base font-bold text-slate-800">No documents found</h4>
+          <p class="text-xs text-slate-500 max-w-sm mx-auto">
+            Try adjusting your search query or create a new document using one of our maker tools.
+          </p>
+          <div class="pt-2">
+            <button id="reset-search-btn" class="px-4 py-2 rounded-xl bg-brand-50 text-brand-600 font-bold text-xs hover:bg-brand-100 transition">
+              Clear Search
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- DELETE CONFIRMATION MODAL                                -->
+  <!-- ======================================================== -->
+  <div id="delete-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-100 space-y-5 animate-fadeIn">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Delete Document?</h3>
+          <p class="text-xs text-slate-500">This action cannot be undone.</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+        Are you sure you want to delete <span id="modal-doc-name" class="font-bold text-slate-900">this document</span>? It will be permanently removed from your dashboard and saved copies.
+      </p>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="modal-cancel-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          Cancel
+        </button>
+        <button id="modal-confirm-delete-btn" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-md shadow-rose-500/25 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-trash-can text-xs"></i>
+          <span>Yes, Delete</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER                             -->
+  <!-- ======================================================== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Dashboard Interactivity Script -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
+

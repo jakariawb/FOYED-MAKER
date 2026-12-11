@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice & Receipt Maker - Foyed Maker (/document-maker/invoice-maker/)</title>
+  <meta name="description" content="Generate professional business invoices, receipts, and quotations online with instant auto-calculations and crisp A4 PDF export.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- html2pdf.js CDN for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Application Configuration & Global Logic -->
+  <script src="js/main.js"></script>
+  <!-- Scroll Reveal & Interactive Motion Controller -->
+  <script src="js/motion.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- High-Performance Motion & Animation System -->
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+
+<body class="bg-slate-50/80 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- Ambient Soft Mesh Background with Lowered Opacity -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/4 -right-32 w-[28rem] h-[28rem] bg-teal-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-1/3 w-96 h-96 bg-brand-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-20"></div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- NAVBAR (Ultra-Glossy Translucent Glass)                  -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-40 glossy-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-600 flex items-center justify-center text-white font-bold shadow-md shadow-cyan-500/20 group-hover:scale-105 transition">
+            <i class="fa-solid fa-file-invoice-dollar text-sm"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-black tracking-tight text-slate-900 leading-none">
+              Foyed<span class="text-cyan-600 ml-0.5">Invoice</span>
+            </span>
+            <span class="text-[9px] font-bold tracking-widest text-slate-400 uppercase mt-0.5">
+              Billing Studio
+            </span>
+          </div>
+        </a>
+
+        <!-- Middle Quick Navigation -->
+        <div class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-600">
+          <a href="index.html" class="hover:text-cyan-600 transition">Home</a>
+          <a href="cv-maker.html" class="hover:text-cyan-600 transition">CV Maker</a>
+          <a href="letter-maker.html" class="hover:text-cyan-600 transition">Letter Maker</a>
+          <a href="templates.html?cat=invoice" class="hover:text-cyan-600 transition">Invoice Templates</a>
+        </div>
+
+        <!-- Right Side: Export Action -->
+        <div class="flex items-center gap-3">
+          <button onclick="exportInvoicePDF()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs shadow-md shadow-cyan-500/20 hover:shadow-lg transition flex items-center gap-2">
+            <i class="fa-solid fa-download"></i>
+            <span>Download Invoice PDF</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- MAIN WORKSPACE: SPLIT FORM & LIVE A4 PREVIEW             -->
+  <!-- ======================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+    
+    <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+      <!-- LEFT COLUMN: BILLING & INVOICE CONTROLS -->
+      <div class="w-full lg:w-5/12 space-y-6">
+
+        <!-- Card: Invoice Metadata -->
+        <div class="doc-maker-panel p-6 rounded-3xl space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-hashtag text-cyan-600"></i> Invoice Details
+            </h3>
+            <select id="inv-currency" onchange="updateCurrency(this.value)" class="text-xs font-bold border border-slate-200 rounded-lg px-2 py-1 outline-none">
+              <option value="$">USD ($)</option>
+              <option value="৳">BDT (৳)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Invoice Number</label>
+              <input type="text" id="inv-number" value="INV-2026-0042" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500 font-mono font-bold">
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Issue Date</label>
+              <input type="text" id="inv-date" value="Nov 07, 2026" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Payment Due Date</label>
+              <input type="text" id="inv-due-date" value="Nov 21, 2026" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">PO / Reference #</label>
+              <input type="text" id="inv-ref" value="PO-98124" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500 font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Seller / Business Info -->
+        <div class="doc-maker-panel p-6 rounded-3xl space-y-4">
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+            <i class="fa-solid fa-store text-cyan-600"></i> Your Business (From)
+          </h3>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Business / Freelancer Name</label>
+              <input type="text" id="seller-name" value="Foyed Creative Studio" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500 font-bold">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Email Address</label>
+                <input type="email" id="seller-email" value="billing@foyedstudio.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Phone Number</label>
+                <input type="text" id="seller-phone" value="+880 1700-112233" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Business Address</label>
+              <input type="text" id="seller-address" value="Level 4, Silicon Tower, Gulshan 1, Dhaka" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Client / Bill To -->
+        <div class="doc-maker-panel p-6 rounded-3xl space-y-4">
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+            <i class="fa-solid fa-user-tie text-cyan-600"></i> Client Details (Bill To)
+          </h3>
+          <div class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Client Company</label>
+                <input type="text" id="client-company" value="Apex Global Ventures" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500 font-bold">
+              </div>
+              <div>
+                <label class="font-bold text-slate-700 block mb-1">Contact Person</label>
+                <input type="text" id="client-name" value="Michael Roberts" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Client Address</label>
+              <input type="text" id="client-address" value="450 Madison Avenue, Suite 1200, New York, NY" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Line Items Manager -->
+        <div class="doc-maker-panel p-6 rounded-3xl space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-cyan-600"></i> Line Items
+            </h3>
+            <button onclick="addLineItem()" class="text-xs font-bold text-cyan-600 hover:text-cyan-700 bg-cyan-50 hover:bg-cyan-100 px-3 py-1 rounded-lg border border-cyan-200 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus text-[10px]"></i> Add Item
+            </button>
+          </div>
+
+          <div id="items-editor-container" class="space-y-3">
+            <!-- Dynamic Item Rows Generated by JS -->
+          </div>
+
+          <!-- Tax & Discount Controls -->
+          <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Tax / VAT Rate (%)</label>
+              <input type="number" id="inv-tax-rate" value="10" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Discount (%)</label>
+              <input type="number" id="inv-discount-rate" value="5" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 outline-none focus:border-cyan-500">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE A4 PRINTABLE INVOICE -->
+      <div class="w-full lg:w-7/12 flex justify-center overflow-x-auto">
+        <div id="document-preview" class="motion-card-lift a4-document bg-white shadow-2xl rounded-sm border border-slate-200 text-slate-800 transition-all font-sans relative" style="width:210mm; min-height:297mm; padding:18mm 18mm;">
+          
+          <!-- Invoice Header -->
+          <div class="flex justify-between items-start border-b-2 border-slate-900 pb-6 mb-6">
+            <div>
+              <div class="inline-flex items-center gap-2 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-cyan-600 text-white flex items-center justify-center font-bold text-sm">
+                  <i class="fa-solid fa-cube"></i>
+                </span>
+                <span id="preview-seller-name" class="text-xl font-black text-slate-900 tracking-tight">Foyed Creative Studio</span>
+              </div>
+              <p id="preview-seller-address" class="text-xs text-slate-500 leading-snug">Level 4, Silicon Tower, Gulshan 1, Dhaka</p>
+              <p id="preview-seller-contact" class="text-xs text-slate-500 leading-snug">billing@foyedstudio.com â€¢ +880 1700-112233</p>
+            </div>
+
+            <div class="text-right">
+              <span class="text-3xl font-black text-slate-900 tracking-tight block">INVOICE</span>
+              <p class="text-xs font-bold text-slate-500 mt-1">Invoice #: <span id="preview-inv-number" class="text-slate-900 font-mono">INV-2026-0042</span></p>
+              <p class="text-xs text-slate-500">Date: <span id="preview-inv-date" class="font-semibold text-slate-800">Nov 07, 2026</span></p>
+              <p class="text-xs text-slate-500">Due: <span id="preview-inv-due-date" class="font-bold text-cyan-600">Nov 21, 2026</span></p>
+            </div>
+          </div>
+
+          <!-- Bill To Block -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-6 flex justify-between items-start text-xs">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Billed To:</span>
+              <p id="preview-client-company" class="font-bold text-slate-900 text-sm">Apex Global Ventures</p>
+              <p id="preview-client-name" class="text-slate-700">Attn: Michael Roberts</p>
+              <p id="preview-client-address" class="text-slate-500 mt-0.5">450 Madison Avenue, Suite 1200, New York, NY</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Payment Method:</span>
+              <p class="font-bold text-slate-800">Direct Bank Wire / SWIFT</p>
+              <p class="text-slate-500 font-mono text-[11px]">Ref: <span id="preview-inv-ref">PO-98124</span></p>
+            </div>
+          </div>
+
+          <!-- Line Items Table -->
+          <table class="w-full text-left text-xs mb-6 border-collapse">
+            <thead>
+              <tr class="border-b-2 border-slate-200 text-slate-400 uppercase text-[10px] tracking-wider font-extrabold">
+                <th class="py-2.5 px-2">Description</th>
+                <th class="py-2.5 px-2 text-center w-16">Qty</th>
+                <th class="py-2.5 px-2 text-right w-24">Unit Rate</th>
+                <th class="py-2.5 px-2 text-right w-28">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="preview-items-body" class="divide-y divide-slate-100">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+
+          <!-- Financial Calculation Summary -->
+          <div class="flex justify-end mb-8">
+            <div class="w-64 space-y-2 text-xs">
+              <div class="flex justify-between text-slate-600">
+                <span>Subtotal:</span>
+                <span id="preview-subtotal" class="font-mono font-bold text-slate-900">$0.00</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Tax (<span id="preview-tax-rate">10</span>%):</span>
+                <span id="preview-tax-amount" class="font-mono text-slate-900">$0.00</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Discount (<span id="preview-discount-rate">5</span>%):</span>
+                <span id="preview-discount-amount" class="font-mono text-rose-600">-$0.00</span>
+              </div>
+              <div class="border-t-2 border-slate-900 pt-2 flex justify-between items-center text-sm font-black text-slate-900">
+                <span>Total Due:</span>
+                <span id="preview-grand-total" class="text-cyan-700 font-mono text-base">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Instructions & Terms -->
+          <div class="border-t border-slate-200 pt-6 text-[11px] text-slate-500 space-y-1">
+            <p class="font-bold text-slate-800">Payment Terms & Banking Information:</p>
+            <p>Please make wire transfers payable to <span class="font-bold text-slate-700">Foyed Creative Studio</span>.</p>
+            <p class="font-mono text-slate-600">IBAN / Routing: FOYED-US-89230193 â€¢ SWIFT: FOYEDUS33</p>
+            <p class="italic pt-2">Thank you for your business and partnership!</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+      <p>Â© 2026 Foyed Maker (/document-maker/invoice-maker/). Part of the Foyed Network.</p>
+      <div class="flex items-center justify-center gap-4 text-slate-500 text-xs">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <span>â€¢</span>
+        <a href="cv-maker.html" class="hover:text-white">CV Maker</a>
+        <span>â€¢</span>
+        <a href="letter-maker.html" class="hover:text-white">Letter Maker</a>
+        <span>â€¢</span>
+        <a href="templates.html" class="hover:text-white">Templates</a>
+        <span>â€¢</span>
+        <a href="dashboard.html" class="hover:text-white">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/pdf-export.js"></script>
+  <script src="js/invoice-maker.js"></script>
+</body>
+</html>
+

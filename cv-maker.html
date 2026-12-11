@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV & Resume Maker - Foyed Maker | 4-Step Interactive Studio</title>
+  <meta name="description"
+    content="Build your professional, ATS-friendly CV in 4 simple steps: Choose a Template, Enter Info, Customize & Preview, and Download.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- html2pdf.js Bundle via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Main Application Script (Tailwind Config) & PDF Exporter -->
+  <script src="js/main.js"></script>
+  <!-- Scroll Reveal & Interactive Motion Controller -->
+  <script src="js/motion.js"></script>
+  <script src="js/pdf-export.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- High-Performance Motion & Animation System -->
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+
+<body
+  class="bg-slate-50/80 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- Ambient Soft Mesh Background with Lowered Opacity -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/4 -right-32 w-[28rem] h-[28rem] bg-purple-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-1/3 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl"></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-20">
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- TOP STUDIO APP BAR (Ultra-Glossy Translucent Glass)       -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-40 glossy-navbar px-4 sm:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+      <!-- Left: Logo & Document Title -->
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div
+            class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-purple-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition">
+            <i class="fa-solid fa-file-pen text-sm"></i>
+          </div>
+          <span class="text-lg font-black tracking-tight text-slate-900 hidden sm:inline">
+            Foyed<span class="text-brand-600">Maker</span>
+          </span>
+        </a>
+
+        <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+
+        <!-- Editable Document Title Input -->
+        <div class="flex items-center gap-2">
+          <input type="text" id="doc-title-input" value="My Professional CV 2026"
+            class="text-xs sm:text-sm font-bold text-slate-800 bg-transparent hover:bg-slate-100 focus:bg-white px-2.5 py-1 rounded-lg border border-transparent focus:border-brand-500 focus:outline-none transition max-w-[180px] sm:max-w-xs truncate"
+            title="Click to rename document">
+          <span
+            class="text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1 hidden md:flex">
+            <i class="fa-solid fa-check text-[9px]"></i> Auto-saved
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <a href="templates.html"
+          class="px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-brand-600 hover:bg-slate-100 transition hidden md:flex items-center gap-1.5">
+          <i class="fa-solid fa-layer-group text-slate-400"></i>
+          <span>Templates</span>
+        </a>
+
+        <a href="dashboard.html"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-table-columns text-slate-400"></i>
+          <span class="hidden sm:inline">Dashboard</span>
+        </a>
+
+        <button id="quick-preview-btn"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-white/70 hover:bg-white text-slate-700 border border-slate-200/80 transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-regular fa-eye text-slate-500"></i>
+          <span>Live Preview</span>
+        </button>
+
+        <button id="top-download-btn"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-download text-xs"></i>
+          <span>Download</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 4-STEP WORKFLOW STEPPER BAR                              -->
+  <!-- ======================================================== -->
+  <div class="bg-white/65 backdrop-blur-xl border-b border-white/60 py-4 px-4 sm:px-8 shadow-sm">
+    <div class="max-w-4xl mx-auto">
+
+      <!-- Stepper Container -->
+      <div class="flex items-center justify-between relative">
+
+        <!-- Connecting background progress track -->
+        <div class="absolute left-6 right-6 top-5 -translate-y-1/2 h-1 bg-slate-200 -z-0">
+          <div id="stepper-progress-bar"
+            class="h-full bg-gradient-to-r from-brand-600 to-purple-600 transition-all duration-300 w-[0%]"></div>
+        </div>
+
+        <!-- Step 1 Button -->
+        <button class="step-nav-btn relative z-10 flex flex-col items-center group focus:outline-none" data-step="1">
+          <div
+            class="step-circle w-10 h-10 rounded-full bg-brand-600 text-white font-extrabold text-sm flex items-center justify-center shadow-md shadow-brand-500/25 ring-4 ring-brand-100 transition duration-300">
+            <span class="step-num">1</span>
+            <i class="fa-solid fa-check text-xs hidden step-check"></i>
+          </div>
+          <span class="step-label text-xs font-extrabold text-brand-700 mt-2 transition">1. Template</span>
+        </button>
+
+        <!-- Step 2 Button -->
+        <button class="step-nav-btn relative z-10 flex flex-col items-center group focus:outline-none" data-step="2">
+          <div
+            class="step-circle w-10 h-10 rounded-full bg-slate-100 text-slate-500 font-extrabold text-sm flex items-center justify-center border-2 border-slate-200 transition duration-300 group-hover:border-slate-300">
+            <span class="step-num">2</span>
+            <i class="fa-solid fa-check text-xs hidden step-check"></i>
+          </div>
+          <span class="step-label text-xs font-semibold text-slate-400 mt-2 transition">2. Personal Info</span>
+        </button>
+
+        <!-- Step 3 Button -->
+        <button class="step-nav-btn relative z-10 flex flex-col items-center group focus:outline-none" data-step="3">
+          <div
+            class="step-circle w-10 h-10 rounded-full bg-slate-100 text-slate-500 font-extrabold text-sm flex items-center justify-center border-2 border-slate-200 transition duration-300 group-hover:border-slate-300">
+            <span class="step-num">3</span>
+            <i class="fa-solid fa-check text-xs hidden step-check"></i>
+          </div>
+          <span class="step-label text-xs font-semibold text-slate-400 mt-2 transition">3. Customize</span>
+        </button>
+
+        <!-- Step 4 Button -->
+        <button class="step-nav-btn relative z-10 flex flex-col items-center group focus:outline-none" data-step="4">
+          <div
+            class="step-circle w-10 h-10 rounded-full bg-slate-100 text-slate-500 font-extrabold text-sm flex items-center justify-center border-2 border-slate-200 transition duration-300 group-hover:border-slate-300">
+            <span class="step-num">4</span>
+            <i class="fa-solid fa-check text-xs hidden step-check"></i>
+          </div>
+          <span class="step-label text-xs font-semibold text-slate-400 mt-2 transition">4. Download</span>
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MAIN WORKSPACE CONTENT CONTAINER                         -->
+  <!-- ======================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8">
+
+    <!-- ======================================================== -->
+    <!-- STEP 1: CHOOSE A TEMPLATE                                -->
+    <!-- ======================================================== -->
+    <section id="step-1" class="step-content space-y-8 animate-fadeIn">
+
+      <!-- Step 1 Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span
+          class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+          Step 01 of 04
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Choose Your CV Template
+        </h2>
+        <p class="text-sm text-slate-500">
+          Select an ATS-optimized design. You can switch templates or customize fonts and colors at any time.
+        </p>
+      </div>
+
+      <!-- Templates Grid Selection -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+        <!-- Template 1: Modern Executive (Default Active) -->
+        <div
+          class="template-card relative doc-maker-panel rounded-3xl p-5 border-2 border-brand-600 shadow-lg shadow-brand-500/10 cursor-pointer transition duration-300 hover:-translate-y-1 group"
+          data-template="modern">
+          <div
+            class="selected-badge absolute top-4 right-4 bg-brand-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Selected</span>
+          </div>
+
+          <!-- Template Mockup Artwork -->
+          <div
+            class="aspect-[3/4] bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between overflow-hidden shadow-inner group-hover:border-brand-300 transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold text-xs">
+                  JD</div>
+                <div class="space-y-1">
+                  <div class="h-3 w-28 bg-brand-600 rounded"></div>
+                  <div class="h-2 w-20 bg-slate-300 rounded"></div>
+                </div>
+              </div>
+              <div class="h-2 w-full bg-slate-200 rounded"></div>
+              <div class="h-2 w-4/5 bg-slate-200 rounded"></div>
+              <div class="pt-2 space-y-1.5">
+                <div class="h-2.5 w-24 bg-brand-500 rounded"></div>
+                <div class="h-2 w-full bg-slate-100 rounded"></div>
+                <div class="h-2 w-5/6 bg-slate-100 rounded"></div>
+              </div>
+            </div>
+            <div class="space-y-1 pt-2 border-t border-slate-200">
+              <div class="h-2 w-16 bg-slate-400 rounded"></div>
+              <div class="flex gap-1">
+                <span class="h-2 w-8 bg-brand-200 rounded"></span>
+                <span class="h-2 w-8 bg-brand-200 rounded"></span>
+                <span class="h-2 w-8 bg-brand-200 rounded"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 text-center">
+            <h3 class="text-base font-extrabold text-slate-900 group-hover:text-brand-600 transition">Modern Executive
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Top-rated for corporate, tech & business roles</p>
+          </div>
+        </div>
+
+        <!-- Template 2: Classic Professional -->
+        <div
+          class="template-card relative doc-maker-panel rounded-3xl p-5 border-2 border-slate-200/80 hover:border-brand-400 cursor-pointer transition duration-300 hover:-translate-y-1 group"
+          data-template="classic">
+          <div
+            class="selected-badge hidden absolute top-4 right-4 bg-brand-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Selected</span>
+          </div>
+
+          <div
+            class="aspect-[3/4] bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between overflow-hidden shadow-inner group-hover:border-brand-300 transition">
+            <div class="space-y-2.5 text-center">
+              <div class="border-b border-slate-200 pb-2 space-y-1">
+                <div class="h-3 w-32 bg-slate-800 rounded mx-auto"></div>
+                <div class="h-1.5 w-24 bg-slate-400 rounded mx-auto"></div>
+                <div class="h-1.5 w-36 bg-slate-300 rounded mx-auto"></div>
+              </div>
+              <div class="space-y-1 text-left">
+                <div class="h-2 w-20 bg-slate-700 rounded"></div>
+                <div class="h-1.5 w-full bg-slate-200 rounded"></div>
+                <div class="h-1.5 w-full bg-slate-200 rounded"></div>
+              </div>
+              <div class="space-y-1 text-left pt-2">
+                <div class="h-2 w-24 bg-slate-700 rounded"></div>
+                <div class="h-1.5 w-full bg-slate-100 rounded"></div>
+                <div class="h-1.5 w-4/5 bg-slate-100 rounded"></div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 text-left">
+              <div class="h-2 w-16 bg-slate-500 rounded mb-1"></div>
+              <div class="h-1.5 w-full bg-slate-200 rounded"></div>
+            </div>
+          </div>
+
+          <div class="pt-4 text-center">
+            <h3 class="text-base font-extrabold text-slate-900 group-hover:text-brand-600 transition">Classic
+              Traditional</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Formal serif layout ideal for academia, law & finance</p>
+          </div>
+        </div>
+
+        <!-- Template 3: Creative Minimalist -->
+        <div
+          class="template-card relative doc-maker-panel rounded-3xl p-5 border-2 border-slate-200/80 hover:border-brand-400 cursor-pointer transition duration-300 hover:-translate-y-1 group"
+          data-template="creative">
+          <div
+            class="selected-badge hidden absolute top-4 right-4 bg-brand-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Selected</span>
+          </div>
+
+          <div
+            class="aspect-[3/4] bg-slate-50 rounded-2xl border border-slate-200 p-4 grid grid-cols-12 gap-2 overflow-hidden shadow-inner group-hover:border-brand-300 transition">
+            <!-- Left sidebar column -->
+            <div class="col-span-4 bg-brand-50/70 p-2 rounded-lg space-y-2 border border-brand-100">
+              <div class="w-8 h-8 rounded-full bg-purple-600 mx-auto"></div>
+              <div class="h-1.5 w-full bg-brand-300 rounded"></div>
+              <div class="h-1.5 w-3/4 bg-brand-200 rounded"></div>
+              <div class="pt-2 space-y-1">
+                <div class="h-1.5 w-8 bg-brand-400 rounded"></div>
+                <div class="h-1.5 w-full bg-slate-200 rounded"></div>
+              </div>
+            </div>
+            <!-- Right content -->
+            <div class="col-span-8 p-1 space-y-2 text-left">
+              <div class="h-2.5 w-24 bg-slate-800 rounded"></div>
+              <div class="h-1.5 w-16 bg-purple-600 rounded"></div>
+              <div class="h-1.5 w-full bg-slate-200 rounded"></div>
+              <div class="pt-2 space-y-1">
+                <div class="h-2 w-20 bg-purple-600 rounded"></div>
+                <div class="h-1.5 w-full bg-slate-100 rounded"></div>
+                <div class="h-1.5 w-4/5 bg-slate-100 rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 text-center">
+            <h3 class="text-base font-extrabold text-slate-900 group-hover:text-brand-600 transition">Creative Split
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Two-column layout for designers, media & marketers</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Step 1 Bottom Stepper Action -->
+      <div class="flex items-center justify-end max-w-5xl mx-auto pt-6 border-t border-slate-200">
+        <button
+          class="next-step-btn px-7 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-500/25 transition flex items-center gap-2 group">
+          <span>Continue to Personal Info</span>
+          <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- STEP 2: ENTER PERSONAL INFORMATION                       -->
+    <!-- ======================================================== -->
+    <section id="step-2" class="step-content space-y-8 animate-fadeIn hidden">
+
+      <!-- Step 2 Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span
+          class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+          Step 02 of 04
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Enter Your Information
+        </h2>
+        <p class="text-sm text-slate-500">
+          Fill in your details. Everything you write updates the live document preview in real time.
+        </p>
+      </div>
+
+      <!-- Multi-section CV Form -->
+      <form id="cv-form" class="max-w-4xl mx-auto space-y-8" onsubmit="return false;">
+
+        <!-- 1. Basic / Contact Information -->
+        <div class="doc-maker-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Personal & Contact Details</h3>
+              <p class="text-xs text-slate-500">Recruiters will use these details to contact you.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Full Name -->
+            <div class="space-y-1.5">
+              <label for="input-fullname" class="text-xs font-bold text-slate-700">Full Name *</label>
+              <input type="text" id="input-fullname" value="Johnathan Doe" placeholder="e.g. Johnathan Doe"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+            </div>
+
+            <!-- Professional Title -->
+            <div class="space-y-1.5">
+              <label for="input-jobtitle" class="text-xs font-bold text-slate-700">Professional Title *</label>
+              <input type="text" id="input-jobtitle" value="Senior Product Designer"
+                placeholder="e.g. Senior Product Designer"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+            </div>
+
+            <!-- Email -->
+            <div class="space-y-1.5">
+              <label for="input-email" class="text-xs font-bold text-slate-700">Email Address *</label>
+              <input type="email" id="input-email" value="johnathan.doe@example.com" placeholder="e.g. john@example.com"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+            </div>
+
+            <!-- Phone -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="input-phone" class="text-xs font-bold text-slate-700">Phone Number *</label>
+                <span class="text-[10px] text-slate-400">Full international/local number</span>
+              </div>
+              <input type="text" id="input-phone" value="+880 1712-345678" placeholder="e.g. +880 1712-345678"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+            </div>
+
+            <!-- Location / City -->
+            <div class="space-y-1.5">
+              <label for="input-location" class="text-xs font-bold text-slate-700">Location / City</label>
+              <input type="text" id="input-location" value="Dhaka, Bangladesh" placeholder="e.g. Dhaka, Bangladesh"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+            </div>
+
+            <!-- Portfolio / Personal Website -->
+            <div class="space-y-1.5">
+              <label for="input-portfolio" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-globe text-brand-600"></i>
+                <span>Portfolio / Personal Website</span>
+              </label>
+              <input type="text" id="input-portfolio" value="johnathan.design"
+                placeholder="e.g. yourname.com or myportfolio.dev"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+              <!-- Hidden alias to maintain legacy backward compatibility -->
+              <input type="hidden" id="input-website" value="johnathan.design">
+            </div>
+
+            <!-- LinkedIn Profile -->
+            <div class="space-y-1.5">
+              <label for="input-linkedin" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <i class="fa-brands fa-linkedin text-blue-600"></i>
+                <span>LinkedIn Profile URL</span>
+              </label>
+              <input type="text" id="input-linkedin" value="linkedin.com/in/johnathandoe"
+                placeholder="e.g. linkedin.com/in/yourname"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+            </div>
+
+            <!-- GitHub Profile -->
+            <div class="space-y-1.5">
+              <label for="input-github" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <i class="fa-brands fa-github text-slate-800"></i>
+                <span>GitHub / Code Portfolio</span>
+              </label>
+              <input type="text" id="input-github" value="github.com/johnathandoe"
+                placeholder="e.g. github.com/yourusername"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+            </div>
+
+            <!-- Behance / Dribbble / Creative Portfolio -->
+            <div class="space-y-1.5">
+              <label for="input-behance" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <i class="fa-brands fa-behance text-indigo-600"></i>
+                <span>Behance / Dribbble / Creative Link</span>
+              </label>
+              <input type="text" id="input-behance" value="behance.net/johnathandoe"
+                placeholder="e.g. behance.net/yourname or dribbble.com/yourname"
+                class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+            </div>
+          </div>
+
+          <!-- Professional Summary / Career Objective -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="input-summary" class="text-xs font-bold text-slate-700">Professional Summary / Career
+                Objective</label>
+              <span class="text-[11px] text-slate-400">2-3 sentences recommended</span>
+            </div>
+            <textarea id="input-summary" rows="3"
+              class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition resize-y"
+              placeholder="Brief overview of your experience, skills, and what value you bring...">Passionate and results-oriented Product Designer with 6+ years of experience crafting intuitive digital user experiences and design systems. Proven record leading cross-functional teams to boost user engagement and streamline complex SaaS workflows.</textarea>
+          </div>
+        </div>
+
+        <!-- 2. Work Experience Section -->
+        <div class="doc-maker-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Work Experience</h3>
+                <p class="text-xs text-slate-500">List your professional employment and achievements.</p>
+              </div>
+            </div>
+
+            <button type="button" id="add-experience-btn"
+              class="px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>Add Role</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Container for Experience Items -->
+          <div id="experience-list" class="space-y-4">
+
+            <!-- Default Experience Item 1 -->
+            <div class="experience-entry p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative group">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Job Title</label>
+                  <input type="text"
+                    class="exp-title w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="Lead UI/UX Designer">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Company Name</label>
+                  <input type="text"
+                    class="exp-company w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="Apex Digital Solutions">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Date Period</label>
+                  <input type="text"
+                    class="exp-date w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="2022 - Present">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Location</label>
+                  <input type="text"
+                    class="exp-location w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="Dhaka, Bangladesh">
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Key Responsibilities / Bullet Points</label>
+                <textarea rows="2"
+                  class="exp-desc w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none resize-y">Led user research and redesigned the core SaaS product, resulting in a 34% increase in user retention. Managed a design system across 4 engineering teams.</textarea>
+              </div>
+            </div>
+
+            <!-- Default Experience Item 2 -->
+            <div class="experience-entry p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative group">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Job Title</label>
+                  <input type="text"
+                    class="exp-title w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="Product Designer">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Company Name</label>
+                  <input type="text"
+                    class="exp-company w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="Creative Spark Agency">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Date Period</label>
+                  <input type="text"
+                    class="exp-date w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="2019 - 2022">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Location</label>
+                  <input type="text"
+                    class="exp-location w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="Remote">
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Key Responsibilities / Bullet Points</label>
+                <textarea rows="2"
+                  class="exp-desc w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none resize-y">Designed interactive wireframes, client prototypes, and marketing landing pages for over 25+ global clients.</textarea>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 3. Education Section -->
+        <div class="doc-maker-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Education & Degrees</h3>
+                <p class="text-xs text-slate-500">Your university, degrees, and academic background.</p>
+              </div>
+            </div>
+
+            <button type="button" id="add-education-btn"
+              class="px-3.5 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-700 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>Add Degree</span>
+            </button>
+          </div>
+
+          <div id="education-list" class="space-y-4">
+            <!-- Default Education Item -->
+            <div class="education-entry p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative group">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Degree & Major</label>
+                  <input type="text"
+                    class="edu-degree w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="B.Sc. in Computer Science & Engineering">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">University / College</label>
+                  <input type="text"
+                    class="edu-school w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="University of Dhaka">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Passing Year / Period</label>
+                  <input type="text"
+                    class="edu-date w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="2015 - 2019">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">CGPA / Honors</label>
+                  <input type="text"
+                    class="edu-grade w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="CGPA: 3.82 / 4.00">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Key Projects & Portfolio Showcase Section -->
+        <div class="doc-maker-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Featured Projects & Portfolio Work</h3>
+                <p class="text-xs text-slate-500">Showcase your live websites, design projects, or GitHub repositories.
+                </p>
+              </div>
+            </div>
+            <button type="button" id="add-project-btn"
+              class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>Add Project</span>
+            </button>
+          </div>
+
+          <div id="projects-list" class="space-y-4">
+            <!-- Default Project 1 -->
+            <div
+              class="project-entry p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative group animate-fadeIn">
+              <button type="button"
+                class="btn-remove-project absolute top-3 right-3 text-slate-400 hover:text-rose-600 transition"
+                title="Remove Project">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Project Name</label>
+                  <input type="text"
+                    class="proj-title w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="Enterprise SaaS Design System">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-600">Project / Demo URL</label>
+                  <input type="text"
+                    class="proj-link w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="johnathan.design/saas-tokens">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-[11px] font-bold text-slate-600">Technologies & Tools</label>
+                  <input type="text"
+                    class="proj-tools w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none"
+                    value="Figma, React, Tailwind CSS, Storybook">
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Key Achievements / Description</label>
+                <textarea rows="2"
+                  class="proj-desc w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:border-brand-500 focus:outline-none resize-y">Architected a scalable component library with 60+ accessible UI components, boosting feature sprint velocity by 40%.</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Skills & Languages Section -->
+        <div class="doc-maker-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Key Skills & Competencies</h3>
+              <p class="text-xs text-slate-500">Separate skills with commas (e.g. Figma, UI Design, Wireframing).</p>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="input-skills" class="text-xs font-bold text-slate-700">Skills (Comma-separated)</label>
+            <input type="text" id="input-skills"
+              value="Figma, UI/UX Design, Design Systems, Wireframing, User Research, Prototyping, HTML/CSS, Tailwind CSS"
+              class="w-full px-4 py-2.5 text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl focus:outline-none transition">
+          </div>
+        </div>
+
+      </form>
+
+      <!-- Step 2 Stepper Controls -->
+      <div class="flex items-center justify-between max-w-4xl mx-auto pt-6 border-t border-slate-200">
+        <button
+          class="prev-step-btn px-6 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>Back to Templates</span>
+        </button>
+
+        <button
+          class="next-step-btn px-7 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-500/25 transition flex items-center gap-2 group">
+          <span>Go to Customize & Preview</span>
+          <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- STEP 3: CUSTOMIZE & PREVIEW                              -->
+    <!-- ======================================================== -->
+    <section id="step-3" class="step-content space-y-8 animate-fadeIn hidden">
+
+      <!-- Step 3 Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span
+          class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+          Step 03 of 04
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Customize & Live Preview
+        </h2>
+        <p class="text-sm text-slate-500">
+          Personalize colors, fonts, and layout. Check your live document before exporting.
+        </p>
+      </div>
+
+      <!-- 2-Column Split: Customization Panel (Left) & Live CV Canvas (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-7xl mx-auto">
+
+        <!-- Left: Styling Controls (4 Cols) -->
+        <div class="lg:col-span-4 space-y-6">
+
+          <!-- Palette Picker -->
+          <div class="doc-maker-panel rounded-3xl p-6 space-y-4">
+            <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-palette text-brand-600"></i>
+              <span>Accent Color Theme</span>
+            </h4>
+            <div class="grid grid-cols-5 gap-3" id="color-palette-options">
+              <!-- Indigo/Brand -->
+              <button
+                class="color-swatch w-10 h-10 rounded-xl bg-indigo-600 ring-2 ring-indigo-600 ring-offset-2 flex items-center justify-center text-white text-xs transition"
+                data-color="#4f46e5" title="Indigo Brand">
+                <i class="fa-solid fa-check"></i>
+              </button>
+              <!-- Purple -->
+              <button
+                class="color-swatch w-10 h-10 rounded-xl bg-purple-600 ring-offset-2 flex items-center justify-center text-white text-xs transition"
+                data-color="#9333ea" title="Royal Purple">
+                <i class="fa-solid fa-check hidden"></i>
+              </button>
+              <!-- Teal/Emerald -->
+              <button
+                class="color-swatch w-10 h-10 rounded-xl bg-teal-600 ring-offset-2 flex items-center justify-center text-white text-xs transition"
+                data-color="#0d9488" title="Teal Emerald">
+                <i class="fa-solid fa-check hidden"></i>
+              </button>
+              <!-- Dark Slate / Monotone -->
+              <button
+                class="color-swatch w-10 h-10 rounded-xl bg-slate-800 ring-offset-2 flex items-center justify-center text-white text-xs transition"
+                data-color="#1e293b" title="Charcoal Classic">
+                <i class="fa-solid fa-check hidden"></i>
+              </button>
+              <!-- Rose / Crimson -->
+              <button
+                class="color-swatch w-10 h-10 rounded-xl bg-rose-600 ring-offset-2 flex items-center justify-center text-white text-xs transition"
+                data-color="#e11d48" title="Crimson Bold">
+                <i class="fa-solid fa-check hidden"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Font Typography Selector -->
+          <div class="doc-maker-panel rounded-3xl p-6 space-y-4">
+            <h4 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-font text-purple-600"></i>
+              <span>Typography Style</span>
+            </h4>
+            <div class="space-y-2" id="font-family-options">
+              <label
+                class="flex items-center justify-between p-3 rounded-xl border border-brand-500 bg-brand-50/50 cursor-pointer text-xs font-bold text-slate-800">
+                <span class="font-sans">Plus Jakarta Sans (Modern)</span>
+                <input type="radio" name="font-choice" value="sans" checked class="text-brand-600 focus:ring-brand-500">
+              </label>
+              <label
+                class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-bold text-slate-800">
+                <span class="font-mono">Inter (Tech & Clean)</span>
+                <input type="radio" name="font-choice" value="inter" class="text-brand-600 focus:ring-brand-500">
+              </label>
+              <label
+                class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-bold text-slate-800">
+                <span class="font-serif">Merriweather (Classic Serif)</span>
+                <input type="radio" name="font-choice" value="serif" class="text-brand-600 focus:ring-brand-500">
+              </label>
+            </div>
+          </div>
+
+          <!-- ATS Score & Compliance Badge -->
+          <div class="bg-gradient-to-br from-emerald-500 to-teal-700 text-white p-5 rounded-3xl shadow-lg space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-100">ATS Optimization</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-white text-emerald-800">Score 98%</span>
+            </div>
+            <p class="text-xs text-emerald-100 leading-relaxed">
+              Standard section headings, parsed contact tags, and high-readability structure recognized by all major job
+              applicant tracking systems.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Right: Live A4 Document Canvas Preview (8 Cols) -->
+        <div class="lg:col-span-8">
+
+          <!-- Outer Preview Canvas Frame -->
+          <div
+            class="bg-slate-200/80 p-4 sm:p-8 rounded-3xl border border-slate-300/80 shadow-inner flex justify-center overflow-x-auto"
+            id="step-3-preview-mount">
+
+            <!-- Target A4 Sheet Container for PDF Export: #document-preview -->
+            <div id="document-preview" class="motion-card-lift space-y-4">
+
+              <!-- CV Header Area -->
+              <div class="cv-header border-b-2 pb-6 mb-6 transition-colors duration-200" style="border-color: #4f46e5;">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 sm:gap-6">
+                  <!-- Name & Title Container -->
+                  <div class="min-w-0 flex-1">
+                    <h1 id="preview-name"
+                      class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight break-words">
+                      Johnathan Doe
+                    </h1>
+                    <p id="preview-title" class="text-sm sm:text-base font-extrabold mt-1" style="color: #4f46e5;">
+                      Senior Product Designer
+                    </p>
+                  </div>
+                  <!-- Contact & Portfolio Details Box -->
+                  <div class="shrink-0 text-left sm:text-right space-y-1.5 text-xs text-slate-600 font-medium min-w-fit"
+                    id="preview-contacts-container">
+                    <p id="preview-email" class="flex items-center sm:justify-end gap-1.5">
+                      <i class="fa-solid fa-envelope text-[10px] opacity-70 shrink-0"></i>
+                      <span class="whitespace-nowrap select-all font-sans">johnathan.doe@example.com</span>
+                    </p>
+                    <p id="preview-phone" class="flex items-center sm:justify-end gap-1.5 font-semibold text-slate-800">
+                      <i class="fa-solid fa-phone text-[10px] opacity-70 shrink-0"></i>
+                      <span class="whitespace-nowrap tracking-tight font-sans select-all">+880 1712-345678</span>
+                    </p>
+                    <p id="preview-location" class="flex items-center sm:justify-end gap-1.5">
+                      <i class="fa-solid fa-location-dot text-[10px] opacity-70 shrink-0"></i>
+                      <span class="whitespace-nowrap select-all font-sans">Dhaka, Bangladesh</span>
+                    </p>
+                    <p id="preview-portfolio"
+                      class="flex items-center sm:justify-end gap-1.5 text-brand-600 font-semibold">
+                      <i class="fa-solid fa-globe text-[10px] opacity-80 shrink-0"></i>
+                      <span class="whitespace-nowrap select-all font-sans">johnathan.design</span>
+                    </p>
+                    <p id="preview-linkedin" class="flex items-center sm:justify-end gap-1.5 text-slate-700">
+                      <i class="fa-brands fa-linkedin text-[10px] text-blue-600 shrink-0"></i>
+                      <span class="whitespace-nowrap select-all font-sans">linkedin.com/in/johnathandoe</span>
+                    </p>
+                    <p id="preview-github" class="flex items-center sm:justify-end gap-1.5 text-slate-700">
+                      <i class="fa-brands fa-github text-[10px] opacity-80 shrink-0"></i>
+                      <span class="whitespace-nowrap select-all font-sans">github.com/johnathandoe</span>
+                    </p>
+                    <p id="preview-behance" class="flex items-center sm:justify-end gap-1.5 text-slate-700">
+                      <i class="fa-brands fa-behance text-[10px] text-indigo-600 shrink-0"></i>
+                      <span class="whitespace-nowrap select-all font-sans">behance.net/johnathandoe</span>
+                    </p>
+                    <p id="preview-website" class="hidden flex items-center sm:justify-end gap-1.5 text-slate-500">
+                      <i class="fa-solid fa-link text-[10px] opacity-70 shrink-0"></i>
+                      <span class="whitespace-nowrap">johnathan.design</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Professional Summary Block -->
+              <div class="mb-6 space-y-2">
+                <h4 class="text-xs font-black uppercase tracking-wider flex items-center gap-2" style="color: #4f46e5;">
+                  <span>Professional Summary</span>
+                </h4>
+                <p id="preview-summary" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Passionate and results-oriented Product Designer with 6+ years of experience crafting intuitive
+                  digital user experiences and design systems. Proven record leading cross-functional teams to boost
+                  user engagement and streamline complex SaaS workflows.
+                </p>
+              </div>
+
+              <!-- Work Experience Block -->
+              <div class="mb-6 space-y-3">
+                <h4 class="text-xs font-black uppercase tracking-wider flex items-center gap-2" style="color: #4f46e5;">
+                  <span>Work Experience</span>
+                </h4>
+
+                <div id="preview-experience-container" class="space-y-4">
+                  <!-- Experience preview items populated dynamically via JS -->
+                </div>
+              </div>
+
+              <!-- Education Block -->
+              <div class="mb-6 space-y-3">
+                <h4 class="text-xs font-black uppercase tracking-wider flex items-center gap-2" style="color: #4f46e5;">
+                  <span>Education & Credentials</span>
+                </h4>
+
+                <div id="preview-education-container" class="space-y-3">
+                  <!-- Education preview items populated dynamically via JS -->
+                </div>
+              </div>
+
+              <!-- Featured Projects & Portfolio Block -->
+              <div id="preview-projects-section" class="mb-6 space-y-3">
+                <h4 class="text-xs font-black uppercase tracking-wider flex items-center gap-2" style="color: #4f46e5;">
+                  <span>Featured Projects & Portfolio</span>
+                </h4>
+                <div id="preview-projects-container" class="space-y-3">
+                  <!-- Project preview items populated dynamically via JS -->
+                </div>
+              </div>
+
+              <!-- Skills Block -->
+              <div class="space-y-2">
+                <h4 class="text-xs font-black uppercase tracking-wider flex items-center gap-2" style="color: #4f46e5;">
+                  <span>Skills & Competencies</span>
+                </h4>
+                <div id="preview-skills-container" class="flex flex-wrap gap-2 pt-1">
+                  <!-- Skill badges populated dynamically -->
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Step 3 Stepper Controls -->
+      <div class="flex items-center justify-between max-w-7xl mx-auto pt-6 border-t border-slate-200">
+        <button
+          class="prev-step-btn px-6 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>Back to Edit Info</span>
+        </button>
+
+        <button
+          class="next-step-btn px-8 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-500/25 transition flex items-center gap-2 group">
+          <span>Proceed to Download</span>
+          <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- STEP 4: DOWNLOAD & EXPORT                                -->
+    <!-- ======================================================== -->
+    <section id="step-4" class="step-content space-y-8 animate-fadeIn hidden">
+
+      <!-- Step 4 Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span
+          class="text-xs font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+          Step 04 of 04 • Ready to Export
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Your CV is Ready to Download! 🎉
+        </h2>
+        <p class="text-sm text-slate-500">
+          Export your formatted CV in high-resolution PDF or editable Microsoft Word (DOCX) formats.
+        </p>
+      </div>
+
+      <!-- Download Action Cards Matrix -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+
+        <!-- Option 1: PDF Export (Primary) -->
+        <div
+          class="doc-maker-panel rounded-3xl p-6 border-2 border-brand-500 shadow-xl shadow-brand-500/10 flex flex-col justify-between space-y-6 relative overflow-hidden group">
+          <div
+            class="absolute top-0 right-0 bg-brand-600 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase">
+            Recommended
+          </div>
+
+          <div class="space-y-4">
+            <div
+              class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-105 transition">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">PDF Document</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Clean, vector 300 DPI layout. Preserves perfect margins and fonts for all job applications.
+              </p>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-1.5 font-medium">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> ATS-friendly vector
+              </li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Universal
+                compatibility</li>
+            </ul>
+          </div>
+
+          <button id="download-pdf-btn"
+            class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-brand-500/25 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span>Download PDF</span>
+          </button>
+        </div>
+
+        <!-- Option 2: Word (DOCX) Export -->
+        <div class="doc-maker-panel rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
+          <div class="space-y-4">
+            <div
+              class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-105 transition">
+              <i class="fa-solid fa-file-word"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">Word (DOCX)</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Fully editable in Microsoft Word or Google Docs if you need offline personal edits later.
+              </p>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-1.5 font-medium">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Editable paragraphs
+              </li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> MS Word compatible
+              </li>
+            </ul>
+          </div>
+
+          <button id="download-docx-btn"
+            class="w-full py-3.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span>Download DOCX</span>
+          </button>
+        </div>
+
+        <!-- Option 3: Direct Print / Printer Friendly -->
+        <div class="doc-maker-panel rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
+          <div class="space-y-4">
+            <div
+              class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-105 transition">
+              <i class="fa-solid fa-print"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">Direct Print</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Print directly to your desktop or office printer with standardized A4 margin borders.
+              </p>
+            </div>
+            <ul class="text-xs text-slate-600 space-y-1.5 font-medium">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Standard A4 paper
+                margins</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500"></i> Ink-saver contrast
+              </li>
+            </ul>
+          </div>
+
+          <button id="print-cv-btn"
+            class="w-full py-3.5 rounded-xl bg-slate-100 hover:bg-purple-50 hover:text-purple-700 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-print"></i>
+            <span>Print CV</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Live Document Verification Preview in Step 4 -->
+      <div class="max-w-4xl mx-auto space-y-4 pt-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
+              <i class="fa-solid fa-file-circle-check"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Live Document Verification Preview</h3>
+              <p class="text-xs text-slate-500">Your final A4 CV is formatted below with 100% of your entered details.
+              </p>
+            </div>
+          </div>
+          <button onclick="goToStep(3)"
+            class="text-xs font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-sliders text-[11px]"></i>
+            <span>Adjust Colors / Font</span>
+          </button>
+        </div>
+
+        <div
+          class="bg-slate-200/80 p-4 sm:p-8 rounded-3xl border border-slate-300/80 shadow-inner flex justify-center overflow-x-auto"
+          id="step-4-preview-mount">
+          <!-- #document-preview dynamically mounts here when on Step 4 -->
+        </div>
+      </div>
+
+      <!-- Quick Action Navigation -->
+      <div
+        class="max-w-4xl mx-auto pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <button
+          class="prev-step-btn px-6 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>Modify Design & Text</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <a href="dashboard.html"
+            class="px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-folder-open text-xs"></i>
+            <span>View Saved CVs</span>
+          </a>
+          <button id="start-new-cv-btn"
+            class="px-5 py-2.5 rounded-2xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>Create Another CV</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER                             -->
+  <!-- ======================================================== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Studio JavaScript -->
+  <script src="js/cv-maker.js"></script>
+</body>
+
+</html>

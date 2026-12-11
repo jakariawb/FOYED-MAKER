@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter & Application Maker - Foyed Maker (/document-maker/letter-maker/)</title>
+  <meta name="description" content="Create formal letters, job applications, cover letters, and resignation letters in minutes. Export in crisp A4 PDF format.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- html2pdf.js CDN for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Application Configuration & Global Logic -->
+  <script src="js/main.js"></script>
+  <!-- Scroll Reveal & Interactive Motion Controller -->
+  <script src="js/motion.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- High-Performance Motion & Animation System -->
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+
+<body class="bg-slate-50/80 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- Ambient Soft Mesh Background with Lowered Opacity -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/4 -right-32 w-[28rem] h-[28rem] bg-brand-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-1/3 w-96 h-96 bg-indigo-400/10 rounded-full blur-3xl"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-20"></div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- NAVBAR (Ultra-Glossy Translucent Glass)                  -->
+  <!-- ======================================================== -->
+  <header class="sticky top-0 z-40 glossy-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-purple-500/20 group-hover:scale-105 transition">
+            <i class="fa-solid fa-envelope-open-text text-sm"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-black tracking-tight text-slate-900 leading-none">
+              Foyed<span class="text-purple-600 ml-0.5">Letter</span>
+            </span>
+            <span class="text-[9px] font-bold tracking-widest text-slate-400 uppercase mt-0.5">
+              Maker Studio
+            </span>
+          </div>
+        </a>
+
+        <!-- Stepper Indicator in Header (Steps 1 to 4) -->
+        <div class="hidden md:flex items-center gap-2">
+          <button onclick="goToStep(1)" id="step-nav-1" class="step-nav-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">
+            <span class="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px]">1</span>
+            <span>Template</span>
+          </button>
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+
+          <button onclick="goToStep(2)" id="step-nav-2" class="step-nav-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900">
+            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">2</span>
+            <span>Content</span>
+          </button>
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+
+          <button onclick="goToStep(3)" id="step-nav-3" class="step-nav-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900">
+            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">3</span>
+            <span>Preview</span>
+          </button>
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-300"></i>
+
+          <button onclick="goToStep(4)" id="step-nav-4" class="step-nav-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-900">
+            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px]">4</span>
+            <span>Download</span>
+          </button>
+        </div>
+
+        <!-- Right Quick Actions -->
+        <div class="flex items-center gap-3">
+          <a href="templates.html?cat=letter" class="hidden sm:flex text-xs font-bold text-slate-600 hover:text-purple-600 items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-purple-300 transition">
+            <i class="fa-solid fa-layer-group text-xs text-purple-500"></i>
+            <span>Letter Templates</span>
+          </a>
+          <a href="dashboard.html" class="text-xs font-bold text-slate-700 hover:text-purple-600 transition px-2.5 py-1.5 flex items-center gap-1.5">
+            <i class="fa-regular fa-user text-xs"></i>
+            <span class="hidden sm:inline">My Documents</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- MAIN STEPPER WORKFLOW CONTAINER                          -->
+  <!-- ======================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- STEP 1: CHOOSE LETTER TEMPLATE & PURPOSE -->
+    <section id="step-1" class="step-pane">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200 inline-block mb-3">
+          Step 1 of 4 â€¢ Choose Format
+        </span>
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight">Select Your Letter Type</h1>
+        <p class="text-slate-500 text-sm mt-2">
+          Choose a pre-formatted structure. Our system automatically populates professional phrasing and formatting.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        
+        <!-- Option 1: Job Application / Cover Letter -->
+        <div onclick="selectLetterType('job_application')" class="letter-type-card cursor-pointer p-6 rounded-2xl doc-maker-panel border-2 border-purple-500 shadow-lg shadow-purple-500/10 transition hover:-translate-y-1 relative" data-type="job_application">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl font-bold mb-4">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <span class="absolute top-4 right-4 bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Selected</span>
+          <h3 class="text-lg font-bold text-slate-900">Job Application / Cover Letter</h3>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            Standard formal cover letter pitching your expertise, qualifications, and alignment with target role.
+          </p>
+        </div>
+
+        <!-- Option 2: Resignation Letter -->
+        <div onclick="selectLetterType('resignation')" class="letter-type-card cursor-pointer p-6 rounded-2xl doc-maker-panel border-2 border-slate-200 hover:border-purple-400 transition hover:-translate-y-1 relative" data-type="resignation">
+          <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold mb-4">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Formal Resignation Letter</h3>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            Professional 2-week or 1-month notice expressing appreciation and transition commitments.
+          </p>
+        </div>
+
+        <!-- Option 3: Formal Request / Permission -->
+        <div onclick="selectLetterType('formal_request')" class="letter-type-card cursor-pointer p-6 rounded-2xl doc-maker-panel border-2 border-slate-200 hover:border-purple-400 transition hover:-translate-y-1 relative" data-type="formal_request">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl font-bold mb-4">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Formal Request / Leave Letter</h3>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            Corporate or academic request for leave of absence, budget approval, or administrative permission.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-10">
+        <button onclick="goToStep(2)" class="px-8 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-lg shadow-purple-500/25 transition flex items-center gap-2 mx-auto">
+          <span>Continue to Content</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: ENTER LETTER CONTENT & SENDER/RECIPIENT -->
+    <section id="step-2" class="step-pane hidden">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">Step 2 of 4</span>
+            <h2 class="text-2xl font-black text-slate-900">Compose Letter Content</h2>
+          </div>
+          <button type="button" onclick="loadSampleContent()" class="text-xs font-bold text-purple-600 hover:text-purple-700 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg border border-purple-200 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left text-[10px]"></i>
+            <span>Load Default Phrasing</span>
+          </button>
+        </div>
+
+        <div class="doc-maker-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          
+          <!-- Sender Details Grid -->
+          <div class="border-b border-slate-100 pb-6">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+              <i class="fa-regular fa-user text-purple-600"></i> Sender Information
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">Your Full Name</label>
+                <input type="text" id="sender-name" value="Johnathan Doe" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">Your Title / Qualification</label>
+                <input type="text" id="sender-title" value="Senior Product Designer" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">Your Email</label>
+                <input type="email" id="sender-email" value="johnathan.doe@example.com" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">Your Phone</label>
+                <input type="text" id="sender-phone" value="+880 1712-345678" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs font-bold text-slate-700 block mb-1">Your Address</label>
+                <input type="text" id="sender-address" value="Banani, Dhaka 1213, Bangladesh" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+            </div>
+          </div>
+
+          <!-- Date & Recipient Details Grid -->
+          <div class="border-b border-slate-100 pb-6">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+              <i class="fa-regular fa-building text-purple-600"></i> Recipient Information
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">Date of Letter</label>
+                <input type="text" id="letter-date" value="November 7, 2026" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">Recipient Name</label>
+                <input type="text" id="recipient-name" value="Sarah Jenkins" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">Recipient Job Title</label>
+                <input type="text" id="recipient-title" value="Head of Human Resources" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">Company / Organization</label>
+                <input type="text" id="recipient-company" value="Apex Global Technologies" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs font-bold text-slate-700 block mb-1">Company Address</label>
+                <input type="text" id="recipient-address" value="Level 9, Tech Avenue, Gulshan-2, Dhaka" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject & Salutation -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-b border-slate-100 pb-6">
+            <div class="sm:col-span-2">
+              <label class="text-xs font-bold text-slate-700 block mb-1">Subject Line</label>
+              <input type="text" id="letter-subject" value="Application for Senior Product Designer Position (Ref: #ENG-904)" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none font-bold">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">Salutation</label>
+              <input type="text" id="letter-salutation" value="Dear Ms. Jenkins," class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+            </div>
+          </div>
+
+          <!-- Letter Body Paragraphs -->
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">Opening Paragraph</label>
+              <textarea id="body-paragraph-1" rows="3" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">I am writing to express my strong enthusiasm and interest in the Senior Product Designer role recently announced at Apex Global Technologies. With over seven years of dedicated experience building high-traffic SaaS applications and leading cross-functional design sprints, I am eager to contribute to your design systems and user growth.</textarea>
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">Body / Key Achievements</label>
+              <textarea id="body-paragraph-2" rows="4" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-purple-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">Throughout my career, I have orchestrated comprehensive redesigns for products serving upwards of 500,000 active monthly users, cutting churn by 18% and increasing task completion speed by 35%. My technical background bridging Figma workflows with front-end HTML/Tailwind CSS allows me to collaborate smoothly with engineering teams to bring pixel-perfect, accessible solutions to life.</textarea>
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">Closing & Call to Action</label>
+              <textarea id="body-paragraph-3" rows="3" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">I look forward to discussing how my experience, design methodology, and customer-first focus align with your goals for the coming year. Thank you for your time, consideration, and review of my enclosed portfolio.</textarea>
+            </div>
+          </div>
+
+          <!-- Formal Sign-Off -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">Sign-Off Word</label>
+              <input type="text" id="letter-signoff" value="Sincerely," class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">Signer Name</label>
+              <input type="text" id="letter-signer-name" value="Johnathan Doe" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none font-bold">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between mt-8">
+          <button onclick="goToStep(1)" class="px-6 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            <span>Back to Template</span>
+          </button>
+          <button onclick="goToStep(3)" class="px-8 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-purple-500/25 transition flex items-center gap-2">
+            <span>Proceed to Preview</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STEP 3: CUSTOMIZE & LIVE A4 PREVIEW -->
+    <section id="step-3" class="step-pane hidden">
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+        
+        <!-- Customization Sidebar Controls -->
+        <div class="w-full lg:w-80 doc-maker-panel p-6 rounded-3xl space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Styling & Layout</h3>
+            <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">A4 Standard</span>
+          </div>
+
+          <!-- Color Accent Picker -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-slate-700 block">Accent Header Color</label>
+            <div class="flex items-center gap-2.5">
+              <button onclick="changeLetterColor('#7c3aed')" class="w-8 h-8 rounded-full bg-purple-600 ring-2 ring-purple-300 ring-offset-2 transition"></button>
+              <button onclick="changeLetterColor('#2563eb')" class="w-8 h-8 rounded-full bg-blue-600 hover:ring-2 hover:ring-blue-300 transition"></button>
+              <button onclick="changeLetterColor('#059669')" class="w-8 h-8 rounded-full bg-emerald-600 hover:ring-2 hover:ring-emerald-300 transition"></button>
+              <button onclick="changeLetterColor('#0f172a')" class="w-8 h-8 rounded-full bg-slate-900 hover:ring-2 hover:ring-slate-400 transition"></button>
+              <button onclick="changeLetterColor('#dc2626')" class="w-8 h-8 rounded-full bg-rose-600 hover:ring-2 hover:ring-rose-300 transition"></button>
+            </div>
+          </div>
+
+          <!-- Font Choice -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-slate-700 block">Typography</label>
+            <select id="letter-font-select" onchange="changeLetterFont(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white outline-none focus:border-purple-500">
+              <option value="'Inter', sans-serif">Modern Sans (Inter)</option>
+              <option value="'Merriweather', serif">Executive Serif (Merriweather)</option>
+              <option value="'Plus Jakarta Sans', sans-serif">Clean Tech (Plus Jakarta Sans)</option>
+            </select>
+          </div>
+
+          <!-- Letterhead Style -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-slate-700 block">Letterhead Design</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="setLetterheadStyle('modern')" class="letterhead-btn active p-2.5 rounded-xl border-2 border-purple-500 font-bold text-purple-700 text-center">Modern Top</button>
+              <button onclick="setLetterheadStyle('classic')" class="letterhead-btn p-2.5 rounded-xl border border-slate-200 font-bold text-slate-600 text-center hover:bg-slate-50">Classic Left</button>
+            </div>
+          </div>
+
+          <!-- Direct Edit Notice -->
+          <div class="p-3 bg-purple-50/80 rounded-2xl border border-purple-100 text-xs text-purple-900 leading-relaxed">
+            <i class="fa-solid fa-i-cursor mr-1 text-purple-600"></i>
+            <span>You can click and edit any text directly on the A4 page preview on the right!</span>
+          </div>
+
+          <button onclick="goToStep(4)" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-purple-500/25 transition flex items-center justify-center gap-2">
+            <span>Proceed to Download</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Live A4 Mount Point for Step 3 -->
+        <div class="flex-1 w-full flex justify-center overflow-x-auto pb-8" id="step-3-preview-mount">
+          <!-- The #document-preview container lives here initially -->
+          <div id="document-preview" class="motion-card-lift a4-document bg-white shadow-2xl rounded-sm border border-slate-200/90 text-slate-800 transition-all font-sans relative" style="width:210mm; min-height:297mm; padding:20mm 20mm; font-family:'Inter', sans-serif;">
+            
+            <!-- Modern Accent Top Bar -->
+            <div id="letter-accent-bar" class="h-2 w-full bg-purple-600 mb-8 rounded-full"></div>
+
+            <!-- Header: Sender Details -->
+            <div class="flex justify-between items-start border-b border-slate-200 pb-6 mb-8">
+              <div>
+                <h1 id="preview-sender-name" contenteditable="true" class="text-2xl font-black text-slate-900 tracking-tight leading-tight">Johnathan Doe</h1>
+                <p id="preview-sender-title" contenteditable="true" class="text-sm font-semibold text-purple-600 mt-0.5">Senior Product Designer</p>
+              </div>
+              <div class="text-right text-xs text-slate-500 space-y-0.5">
+                <p id="preview-sender-email" contenteditable="true">johnathan.doe@example.com</p>
+                <p id="preview-sender-phone" contenteditable="true">+880 1712-345678</p>
+                <p id="preview-sender-address" contenteditable="true">Banani, Dhaka 1213, Bangladesh</p>
+              </div>
+            </div>
+
+            <!-- Date & Recipient Details -->
+            <div class="mb-6 space-y-1 text-xs text-slate-700">
+              <p id="preview-letter-date" contenteditable="true" class="font-bold text-slate-900 mb-4">November 7, 2026</p>
+              <p id="preview-recipient-name" contenteditable="true" class="font-bold text-slate-900 text-sm">Sarah Jenkins</p>
+              <p id="preview-recipient-title" contenteditable="true" class="text-slate-600">Head of Human Resources</p>
+              <p id="preview-recipient-company" contenteditable="true" class="font-semibold text-slate-800">Apex Global Technologies</p>
+              <p id="preview-recipient-address" contenteditable="true" class="text-slate-500">Level 9, Tech Avenue, Gulshan-2, Dhaka</p>
+            </div>
+
+            <!-- Subject Line -->
+            <div class="mb-6 pt-2">
+              <p class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide border-b border-slate-100 pb-2">
+                <span class="text-purple-600 font-black">Subject: </span>
+                <span id="preview-letter-subject" contenteditable="true">Application for Senior Product Designer Position (Ref: #ENG-904)</span>
+              </p>
+            </div>
+
+            <!-- Salutation -->
+            <div class="mb-4">
+              <p id="preview-letter-salutation" contenteditable="true" class="text-sm font-semibold text-slate-900">Dear Ms. Jenkins,</p>
+            </div>
+
+            <!-- Body Paragraphs -->
+            <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p id="preview-paragraph-1" contenteditable="true">
+                I am writing to express my strong enthusiasm and interest in the Senior Product Designer role recently announced at Apex Global Technologies. With over seven years of dedicated experience building high-traffic SaaS applications and leading cross-functional design sprints, I am eager to contribute to your design systems and user growth.
+              </p>
+              <p id="preview-paragraph-2" contenteditable="true">
+                Throughout my career, I have orchestrated comprehensive redesigns for products serving upwards of 500,000 active monthly users, cutting churn by 18% and increasing task completion speed by 35%. My technical background bridging Figma workflows with front-end HTML/Tailwind CSS allows me to collaborate smoothly with engineering teams to bring pixel-perfect, accessible solutions to life.
+              </p>
+              <p id="preview-paragraph-3" contenteditable="true">
+                I look forward to discussing how my experience, design methodology, and customer-first focus align with your goals for the coming year. Thank you for your time, consideration, and review of my enclosed portfolio.
+              </p>
+            </div>
+
+            <!-- Sign-Off & Signature Block -->
+            <div class="mt-8 pt-4 space-y-8">
+              <p id="preview-letter-signoff" contenteditable="true" class="text-sm font-medium text-slate-800">Sincerely,</p>
+              <div class="pt-2">
+                <!-- Digital Signature Placeholder / Styling -->
+                <p class="font-serif italic text-purple-700 text-lg select-none mb-1 opacity-90 font-bold" id="preview-signature-style">Johnathan Doe</p>
+                <div class="w-36 h-px bg-slate-300 mb-1.5"></div>
+                <p id="preview-signer-name" contenteditable="true" class="text-xs font-bold text-slate-900 uppercase tracking-wider">Johnathan Doe</p>
+                <p class="text-[11px] text-slate-500">Applicant / Professional</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STEP 4: DOWNLOAD & EXPORT OPTIONS -->
+    <section id="step-4" class="step-pane hidden">
+      <div class="max-w-4xl mx-auto space-y-8">
+        
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm animate-bounce">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h2 class="text-3xl font-black text-slate-900 tracking-tight">Your Document is Ready!</h2>
+          <p class="text-slate-500 text-sm mt-1">Export your formal letter in pure vector-quality A4 PDF format.</p>
+        </div>
+
+        <!-- Export Action Card -->
+        <div class="doc-maker-panel p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="space-y-1 text-center sm:text-left">
+            <h4 class="text-lg font-bold text-slate-900 flex items-center justify-center sm:justify-start gap-2">
+              <i class="fa-solid fa-file-pdf text-rose-500"></i>
+              <span>A4 High-Resolution PDF</span>
+            </h4>
+            <p class="text-xs text-slate-500">Ready for job submissions, corporate prints, and email attachments.</p>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <button onclick="goToStep(3)" class="px-5 py-3 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 transition">
+              <i class="fa-solid fa-pen-to-square mr-1.5"></i> Edit More
+            </button>
+            <button onclick="exportLetterPDF()" class="px-8 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-xl shadow-purple-500/30 hover:shadow-purple-500/50 transition flex items-center gap-2">
+              <i class="fa-solid fa-download"></i>
+              <span>Download PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Step 4 Mount Point so document is visible during export -->
+        <div class="flex justify-center overflow-x-auto" id="step-4-preview-mount">
+          <!-- Transferred dynamically via goToStep(4) -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+      <p>Â© 2026 Foyed Maker (/document-maker/letter-maker/). Part of the Foyed Network.</p>
+      <div class="flex items-center justify-center gap-4 text-slate-500 text-xs">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <span>â€¢</span>
+        <a href="cv-maker.html" class="hover:text-white">CV Maker</a>
+        <span>â€¢</span>
+        <a href="templates.html" class="hover:text-white">Templates</a>
+        <span>â€¢</span>
+        <a href="dashboard.html" class="hover:text-white">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Letter Maker Interaction Scripts -->
+  <script src="js/pdf-export.js"></script>
+  <script src="js/letter-maker.js"></script>
+</body>
+</html>
+

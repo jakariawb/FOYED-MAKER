@@ -1,0 +1,518 @@
+/* ========================================================
+   FOYED MAKER - Main Stylesheet
+   Modern Color Layers, Glassmorphism & Motion Animations
+   ======================================================== */
+
+/* Root Font and Base Settings */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --------------------------------------------------------
+   Color Layers & Ambient Mesh Gradients (Soft Low-Opacity)
+   -------------------------------------------------------- */
+.mesh-gradient-bg {
+  background: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 55%),
+              radial-gradient(at 100% 10%, rgba(236, 72, 153, 0.06) 0px, transparent 55%),
+              radial-gradient(at 50% 50%, rgba(6, 182, 212, 0.05) 0px, transparent 55%),
+              radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.08) 0px, transparent 55%),
+              radial-gradient(at 0% 100%, rgba(16, 185, 129, 0.04) 0px, transparent 55%);
+}
+
+/* --------------------------------------------------------
+   Ultra-Glossy Translucent Glass Navbar
+   -------------------------------------------------------- */
+.glossy-navbar {
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transition: all 0.3s ease;
+}
+
+/* --------------------------------------------------------
+   Glassmorphism Surfaces & Translucent Panels
+   -------------------------------------------------------- */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 12px 36px 0 rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Document Maker Studio Low-Opacity Glossy Panels */
+.doc-maker-panel {
+  background: rgba(255, 255, 255, 0.74) !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.doc-maker-panel:hover {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* --------------------------------------------------------
+   Interactive Motion & Hover Effects
+   -------------------------------------------------------- */
+.card-hover-effect {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 35px -10px rgba(99, 102, 241, 0.18), 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Smooth Navigation Animated Underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  transition: width 0.3s ease;
+  border-radius: 9999px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* --------------------------------------------------------
+   Custom Motion Keyframes
+   -------------------------------------------------------- */
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes gradientX {
+  0%, 100% {
+    background-size: 200% 200%;
+    background-position: left center;
+  }
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ========================================================
+   GLOBAL HIGH-VISIBILITY INPUT BOX HIGHLIGHT SYSTEM
+   Applied across CV Maker, Letter Maker, Invoice Maker,
+   Login, Dashboard, and Template Library.
+   ======================================================== */
+
+/* 1. Base Input Highlight (Crisp, High-Contrast & Solid Depth) */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="search"],
+textarea,
+select {
+  border: 1.5px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-weight: 500 !important;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease !important;
+}
+
+/* 2. Hover Highlight State (Subtle violet glow indicating interactivity) */
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="number"]:hover,
+input[type="tel"]:hover,
+input[type="url"]:hover,
+input[type="date"]:hover,
+input[type="search"]:hover,
+textarea:hover,
+select:hover {
+  border-color: #818cf8 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12), 0 2px 4px -1px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* 3. Focused Highlight State (Luminous brand ring + subtle lift) */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+input[type="date"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: #4f46e5 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #4f46e5, 0 0 0 4px rgba(79, 70, 229, 0.25), 0 4px 12px -2px rgba(79, 70, 229, 0.22) !important;
+  transform: translateY(-1px);
+}
+
+/* 4. Active Label Highlight on Focus */
+div:focus-within > label,
+.space-y-1:focus-within > label,
+.space-y-1\.5:focus-within > label,
+.space-y-2:focus-within > label {
+  color: #4f46e5 !important;
+  transition: color 0.2s ease;
+}
+
+/* 5. Placeholder Contrast */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+}
+
+/* 6. Document Header Title Input (#doc-title-input) Seamless Highlight */
+#doc-title-input {
+  border: 1.5px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#doc-title-input:hover {
+  border: 1.5px dashed #818cf8 !important;
+  background: #f8fafc !important;
+}
+#doc-title-input:focus {
+  border: 1.5px solid #4f46e5 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22) !important;
+}
+
+/* 7. Checkboxes and Radios Modern Tint */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #4f46e5;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+input[type="checkbox"]:focus,
+input[type="radio"]:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3) !important;
+}
+
+/* 8. In-Place Document Preview Editable Elements ([contenteditable="true"]) */
+[contenteditable="true"] {
+  position: relative;
+  transition: all 0.2s ease;
+  cursor: text;
+  border-radius: 4px;
+  padding: 1px 3px;
+  margin: -1px -3px;
+}
+
+/* Subtle dashed hover highlight on live document preview text */
+[contenteditable="true"]:hover {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+  outline: 1.5px dashed #818cf8 !important;
+  outline-offset: 1px;
+}
+
+/* Active editing highlight ring on live document preview */
+[contenteditable="true"]:focus {
+  outline: 2px solid #4f46e5 !important;
+  outline-offset: 2px;
+  background-color: rgba(99, 102, 241, 0.12) !important;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
+}
+
+/* 9. Strip all outlines and backgrounds when printing or exporting to PDF */
+@media print {
+  [contenteditable="true"],
+  [contenteditable="true"]:hover,
+  [contenteditable="true"]:focus {
+    outline: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* ========================================================
+   A4 PRINTED DOCUMENT SPECIFICATION (#document-preview)
+   Precise ISO 216 Dimensions (210mm x 297mm)
+   ======================================================== */
+
+.a4-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 15px;
+  background-color: #f1f5f9;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media screen and (max-width: 820px) {
+  .a4-wrapper,
+  #step-3-preview-mount,
+  #step-4-preview-mount {
+    justify-content: flex-start !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* Ensure contact details (phone, email, links) never truncate or break across lines */
+#document-preview #preview-phone,
+#document-preview #preview-email,
+#document-preview #preview-location,
+#document-preview #preview-portfolio,
+#document-preview #preview-linkedin,
+#document-preview #preview-github,
+#document-preview #preview-behance,
+#document-preview #preview-website {
+  word-break: keep-all;
+}
+
+#document-preview .project-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+}
+
+#document-preview {
+  width: 210mm;
+  min-height: 297mm;
+  height: auto;
+  box-sizing: border-box;
+  padding: 12mm 15mm 12mm 15mm;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.38;
+  position: relative;
+  box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.18), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Document Template Specific Styles */
+#document-preview .doc-section-title {
+  font-size: 9.8pt;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+#document-preview .doc-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3.5px;
+  height: 12px;
+  background: #4f46e5;
+  border-radius: 2px;
+}
+
+#document-preview .meta-tag {
+  font-size: 7.8pt;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Prevent element cuts during PDF pagination */
+#document-preview h1,
+#document-preview h2,
+#document-preview h3,
+#document-preview h4,
+#document-preview .experience-item,
+#document-preview .education-item,
+#document-preview .skill-group,
+#document-preview .cert-item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* --------------------------------------------------------
+   Print Media Stylesheet for Flawless PDF Export
+   -------------------------------------------------------- */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Hide all UI elements, navigation, buttons, toolbars */
+  header, footer, nav, aside,
+  .step-nav-btn,
+  #sidebar-overlay,
+  #delete-modal,
+  #toast-container,
+  .no-print,
+  .a4-toolbar,
+  button,
+  .btn-remove-exp,
+  .btn-remove-edu,
+  .download-card,
+  #step-1,
+  #step-2,
+  #step-4 .grid,
+  #step-4 > div:first-child,
+  #step-4 > div:last-child {
+    display: none !important;
+  }
+
+  /* Force step containers containing document-preview to be displayed */
+  #step-3,
+  #step-4,
+  .a4-wrapper {
+    display: block !important;
+    visibility: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  /* Ensure only the CV Sheet prints */
+  body * {
+    visibility: hidden;
+  }
+
+  #document-preview,
+  #document-preview *,
+  #cv-print-area,
+  #cv-print-area * {
+    visibility: visible !important;
+  }
+
+  #document-preview,
+  #cv-print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 12mm 15mm 12mm 15mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+  }
+
+  /* Prevent awkward item breaks across pages */
+  #document-preview h1,
+  #document-preview h2,
+  #document-preview h3,
+  #document-preview h4,
+  #document-preview .experience-item,
+  #document-preview .education-item,
+  #document-preview .space-y-1,
+  #document-preview .doc-section-title {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+
+

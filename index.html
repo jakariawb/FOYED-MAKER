@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foyed Maker - Make Documents in Minutes | CV, Letters, Invoices & Agreements</title>
+  <meta name="description" content="Create, customize, and download professional documents, CVs, formal letters, invoices, and agreements in minutes with Foyed Maker.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Main Application Script (Tailwind Config & Interactivity) -->
+  <script src="js/main.js"></script>
+  <!-- Scroll Reveal & Interactive Motion Controller -->
+  <script src="js/motion.js"></script>
+
+  <!-- Custom Stylesheet (Color Layers, Motion, Glassmorphism) -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- High-Performance Motion & Animation System -->
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- ======================================================== -->
+  <!-- BACKGROUND COLOR LAYERS & AMBIENT GLOWS                 -->
+  <!-- ======================================================== -->
+  <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+    <!-- Top-left glowing gradient layer -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-gradient-to-br from-indigo-400/25 to-purple-400/20 rounded-full blur-3xl animate-pulse-glow"></div>
+    <!-- Top-right cyan glow -->
+    <div class="absolute top-20 right-[-10%] w-[500px] h-[500px] bg-gradient-to-bl from-cyan-400/20 via-sky-300/15 to-transparent rounded-full blur-3xl"></div>
+    <!-- Center purple aura -->
+    <div class="absolute top-[45%] left-[20%] w-[600px] h-[600px] bg-gradient-to-tr from-violet-400/10 via-pink-400/10 to-transparent rounded-full blur-[100px]"></div>
+    <!-- Bottom emerald accent -->
+    <div class="absolute bottom-0 right-10 w-96 h-96 bg-gradient-to-t from-emerald-400/15 to-transparent rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- TOP ANNOUNCEMENT BAR (SaaS Marketing Touch)             -->
+  <!-- ======================================================== -->
+  <div class="bg-gradient-to-r from-brand-900 via-indigo-900 to-slate-900 text-white text-xs py-2 px-4 text-center font-medium relative z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+        ✨ NEW RELEASE
+      </span>
+      <span>Foyed Maker 2.0 is live! Generate CVs, Invoices & Letters in 2 minutes.</span>
+      <a href="#popular-tools" class="underline text-indigo-300 hover:text-white font-semibold transition ml-1 inline-flex items-center gap-1">
+        Try Free Tools <i class="fa-solid fa-arrow-right text-[10px]"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- NAVBAR                                                   -->
+  <!-- ======================================================== -->
+  <header id="main-header" class="sticky top-0 z-40 transition-all duration-300 glossy-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-brand-500/25 group-hover:scale-105 transition duration-300">
+            <i class="fa-solid fa-file-pen text-white text-lg group-hover:rotate-6 transition duration-300"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl font-black tracking-tight text-slate-900 flex items-center">
+              Foyed<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 ml-1">Maker</span>
+            </span>
+            <span class="text-[10px] font-semibold tracking-widest text-slate-400 uppercase -mt-1">
+              Document SaaS
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+          <a href="#hero" class="nav-link active text-brand-600 hover:text-brand-600 transition">Home</a>
+          
+          <!-- Document Maker Mega Dropdown Trigger (/document-maker/) -->
+          <div class="relative group">
+            <button id="doc-maker-dropdown-btn" class="nav-link hover:text-brand-600 transition flex items-center gap-1.5 focus:outline-none py-2" aria-expanded="false">
+              <span>Document Maker</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-brand-600 group-hover:rotate-180 transition duration-200"></i>
+            </button>
+            
+            <!-- Mega Dropdown Menu Layer -->
+            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 w-[640px] z-50">
+              <div class="glass-panel p-6 rounded-3xl shadow-2xl border border-slate-200/90 space-y-4">
+                
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                    <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">All Document Makers</span>
+                  </div>
+                  <span class="text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full border border-brand-200">14 Active Engines</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                  
+                  <!-- Group 1: Career & Jobs -->
+                  <div class="space-y-1.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2">Career & Work</span>
+                    <a href="cv-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-brand-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-indigo-50 text-brand-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-brand-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-id-card"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">CV Maker</span>
+                    </a>
+                    <a href="cv-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-brand-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-indigo-50 text-brand-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-brand-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-briefcase"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Resume Maker</span>
+                    </a>
+                    <a href="letter-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-brand-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-indigo-50 text-brand-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-brand-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Letter Maker</span>
+                    </a>
+                    <a href="letter-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-brand-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-indigo-50 text-brand-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-brand-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-file-signature"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Application Maker</span>
+                    </a>
+                  </div>
+
+                  <!-- Group 2: Legal & Business -->
+                  <div class="space-y-1.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2">Business & Billing</span>
+                    <a href="invoice-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-cyan-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-cyan-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Invoice Maker</span>
+                    </a>
+                    <a href="invoice-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-cyan-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-cyan-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-receipt"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Receipt Maker</span>
+                    </a>
+                    <a href="templates.html?cat=agreement" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-cyan-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-cyan-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-file-contract"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Agreement Maker</span>
+                    </a>
+                    <a href="templates.html?cat=agreement" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-cyan-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-cyan-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-handshake"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Contract Maker</span>
+                    </a>
+                  </div>
+
+                  <!-- Group 3: Education & Custom -->
+                  <div class="space-y-1.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2">Forms & Education</span>
+                    <a href="templates.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-purple-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-purple-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Form Maker</span>
+                    </a>
+                    <a href="templates.html?cat=certificate" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-purple-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-purple-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-certificate"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Certificate Maker</span>
+                    </a>
+                    <a href="#popular-tools" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-purple-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-purple-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-calendar-days"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Planner Maker</span>
+                    </a>
+                    <a href="cv-maker.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-purple-50/80 transition group/item">
+                      <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xs font-bold group-hover/item:bg-purple-600 group-hover/item:text-white transition">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800">Custom Maker</span>
+                    </a>
+                  </div>
+
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+                  <a href="#popular-tools" class="text-xs font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1.5 transition">
+                    <span>Explore all 14 Maker Engines</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </a>
+                  <span class="text-[11px] text-slate-400">foyedmaker.com/document-maker/</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Templates Dropdown Trigger (/templates/) -->
+          <div class="relative group">
+            <button class="nav-link hover:text-brand-600 transition flex items-center gap-1.5 focus:outline-none py-2">
+              <span>Templates</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-brand-600 group-hover:rotate-180 transition duration-200"></i>
+            </button>
+            <div class="absolute left-0 top-full pt-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 w-64 z-50">
+              <div class="glass-panel p-3 rounded-2xl shadow-2xl border border-slate-200/90 space-y-1">
+                <a href="cv-template.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-brand-50 transition">
+                  <i class="fa-solid fa-file-lines text-brand-600 text-xs w-4"></i>
+                  <span class="text-xs font-bold text-slate-800">CV Templates</span>
+                </a>
+                <a href="templates.html?cat=letter" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-purple-50 transition">
+                  <i class="fa-solid fa-envelope-open-text text-purple-600 text-xs w-4"></i>
+                  <span class="text-xs font-bold text-slate-800">Letter Templates</span>
+                </a>
+                <a href="templates.html?cat=agreement" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-cyan-50 transition">
+                  <i class="fa-solid fa-handshake text-cyan-600 text-xs w-4"></i>
+                  <span class="text-xs font-bold text-slate-800">Agreement Templates</span>
+                </a>
+                <a href="templates.html?cat=invoice" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50 transition">
+                  <i class="fa-solid fa-file-invoice text-emerald-600 text-xs w-4"></i>
+                  <span class="text-xs font-bold text-slate-800">Invoice Templates</span>
+                </a>
+                <a href="templates.html?cat=certificate" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-amber-50 transition">
+                  <i class="fa-solid fa-award text-amber-600 text-xs w-4"></i>
+                  <span class="text-xs font-bold text-slate-800">Certificate Templates</span>
+                </a>
+                <div class="border-t border-slate-100 pt-2 mt-1">
+                  <a href="templates.html" class="text-[11px] font-bold text-brand-600 hover:underline px-2 block">
+                    Browse All A4 Templates →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#how-it-works" class="nav-link hover:text-brand-600 transition">How It Works</a>
+          <a href="#pricing" class="nav-link hover:text-brand-600 transition">Pricing</a>
+        </nav>
+
+        <!-- Right Side: Login & CTA Buttons -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="login.html" class="text-sm font-bold text-slate-700 hover:text-brand-600 transition px-3 py-2 flex items-center gap-1.5">
+            <i class="fa-regular fa-user text-xs text-brand-600"></i>
+            <span>Sign In</span>
+          </a>
+          <a href="dashboard.html" class="text-xs font-bold text-slate-500 hover:text-brand-600 transition px-2 py-1">Dashboard</a>
+          <a href="cv-maker.html" class="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-bold rounded-xl group bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-600 text-white shadow-md shadow-brand-500/25 hover:shadow-lg hover:shadow-brand-500/40 transition duration-300">
+            <span class="relative px-5 py-2.5 transition-all ease-in duration-200 bg-transparent rounded-xl flex items-center gap-2">
+              <span>Start Free</span>
+              <i class="fa-solid fa-bolt-lightning text-xs group-hover:scale-125 transition"></i>
+            </span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <div class="flex md:hidden items-center">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex flex-col items-center justify-center gap-1.5 focus:outline-none transition">
+            <span class="hamburger-bar w-5 h-0.5 bg-slate-800 rounded-full transition-all duration-300"></span>
+            <span class="hamburger-bar w-5 h-0.5 bg-slate-800 rounded-full transition-all duration-300"></span>
+            <span class="hamburger-bar w-5 h-0.5 bg-slate-800 rounded-full transition-all duration-300"></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Slide-down Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-3 transition-all duration-300">
+      <div class="space-y-1">
+        <a href="#hero" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-base font-semibold text-brand-600 bg-brand-50">
+          <i class="fa-solid fa-house w-6 text-sm"></i> Home
+        </a>
+        <a href="#popular-tools" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">
+          <i class="fa-solid fa-screwdriver-wrench w-6 text-sm text-slate-400"></i> Document Maker
+        </a>
+        <a href="#templates" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">
+          <i class="fa-solid fa-layer-group w-6 text-sm text-slate-400"></i> Templates
+        </a>
+        <a href="#pricing" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-100">
+          <i class="fa-solid fa-tag w-6 text-sm text-slate-400"></i> Pricing
+        </a>
+      </div>
+
+      <div class="pt-3 border-t border-slate-200 space-y-2">
+        <a href="dashboard.html" class="mobile-nav-item block text-center w-full py-2.5 rounded-xl text-base font-bold text-slate-700 bg-slate-100 hover:bg-slate-200">
+          User Dashboard
+        </a>
+        <a href="cv-maker.html" class="mobile-nav-item block text-center w-full py-2.5 rounded-xl text-base font-bold text-white bg-gradient-to-r from-brand-600 to-purple-600 shadow-md">
+          Create Document Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================== -->
+    <!-- HERO SECTION                                             -->
+    <!-- ======================================================== -->
+    <section id="hero" class="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden mesh-gradient-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Left Column: Copy & Actions -->
+          <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+            
+            <!-- Value Pill Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel shadow-sm border border-brand-200/60 text-xs sm:text-sm font-semibold text-brand-700">
+              <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+              <span>Create · Customize · Download Instantly</span>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <span class="hidden sm:inline text-slate-500 font-medium">Free & Premium</span>
+            </div>
+
+            <!-- Main Tagline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
+              Make Documents <br class="hidden sm:inline" />
+              in 
+              <span class="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-purple-600 to-pink-500 animate-gradient-x">
+                Minutes
+                <!-- Underline doodle SVG -->
+                <svg class="absolute -bottom-2 left-0 w-full h-3 text-brand-400/50" viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 9C50 3 150 3 197 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base sm:text-lg lg:text-xl text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Create professional documents, CVs, letters, forms, and agreements with easy-to-use interactive online tools. No design experience needed.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="cv-maker.html" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 text-white font-bold text-base shadow-xl shadow-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/40 hover:-translate-y-0.5 transition duration-300 flex items-center justify-center gap-3 group">
+                <span>Start Creating for Free</span>
+                <i class="fa-solid fa-arrow-right-long text-sm group-hover:translate-x-1 transition duration-200"></i>
+              </a>
+
+              <a href="#how-it-works" class="w-full sm:w-auto px-7 py-4 rounded-2xl glass-panel text-slate-700 font-bold text-base hover:bg-white hover:text-brand-600 hover:border-brand-300 transition duration-300 flex items-center justify-center gap-2 border border-slate-200 shadow-sm">
+                <i class="fa-solid fa-circle-play text-brand-600"></i>
+                <span>See How It Works</span>
+              </a>
+            </div>
+
+            <!-- Trust Highlights -->
+            <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-800">Instant</p>
+                  <p class="text-[11px] text-slate-500">Live Preview</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-brand-600 flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-800">Dual Export</p>
+                  <p class="text-[11px] text-slate-500">PDF & Word DOCX</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-800">Private</p>
+                  <p class="text-[11px] text-slate-500">Data Stays Safe</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Visual Mockup Showcase with Layered Cards & Motion Badges -->
+          <div class="lg:col-span-5 relative motion-reveal-right delay-200">
+            <div class="absolute -inset-4 bg-gradient-to-r from-brand-500/20 via-purple-500/20 to-pink-500/20 rounded-3xl blur-2xl -z-10"></div>
+
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <div class="glass-panel p-5 rounded-3xl shadow-2xl border border-white/80 space-y-4 relative">
+                
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+                  </div>
+                  <span class="text-xs font-semibold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
+                    app.foyedmaker.com/editor
+                  </span>
+                  <div class="flex items-center gap-1.5 text-xs text-brand-600 font-bold">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Auto-saved</span>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white font-black text-xl shadow-md">
+                        FM
+                      </div>
+                      <div>
+                        <h4 class="text-sm font-extrabold text-slate-800">Johnathan Anderson</h4>
+                        <p class="text-xs text-brand-600 font-semibold">Senior Product Designer</p>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      ATS READY • 98%
+                    </span>
+                  </div>
+
+                  <div class="space-y-2 pt-2 border-t border-slate-100">
+                    <div class="h-2 w-3/4 bg-slate-200 rounded"></div>
+                    <div class="h-2 w-full bg-slate-100 rounded"></div>
+                    <div class="h-2 w-5/6 bg-slate-100 rounded"></div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div class="bg-slate-50 border border-slate-100 p-2 rounded-lg text-center">
+                      <p class="text-[10px] text-slate-400 font-semibold">Experience</p>
+                      <p class="text-xs font-bold text-slate-700">6+ Years</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-2 rounded-lg text-center">
+                      <p class="text-[10px] text-slate-400 font-semibold">Templates</p>
+                      <p class="text-xs font-bold text-slate-700">Modern Pro</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 p-2 rounded-lg text-center">
+                      <p class="text-[10px] text-slate-400 font-semibold">Export Format</p>
+                      <p class="text-xs font-bold text-brand-600">PDF / Word</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-2">
+                    <div class="flex items-center gap-2">
+                      <button class="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-palette text-indigo-500"></i> Theme
+                      </button>
+                      <button class="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-font text-purple-500"></i> Typography
+                      </button>
+                    </div>
+                    <a href="cv-maker.html" class="text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 px-3.5 py-1.5 rounded-lg shadow-sm flex items-center gap-1.5 transition">
+                      <i class="fa-solid fa-download"></i> Download
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Floating Motion Badges -->
+              <div class="absolute -top-5 -left-6 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3 animate-float-slow motion-float-slow">
+                <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-sm">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-slate-800">Live Customizer</p>
+                  <p class="text-[10px] text-slate-500">Change colors & layout instantly</p>
+                </div>
+              </div>
+
+              <div class="absolute -bottom-6 -right-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3 animate-float-delayed motion-float-reverse">
+                <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm">
+                  <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-slate-800">Auto Calculations</p>
+                  <p class="text-[10px] text-slate-500">Subtotal, Tax, VAT in 1-Click</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- START CREATING FOR FREE - FULL DOCUMENT EDITOR SHOWCASE  -->
+    <!-- (Faithfully implemented from Website Structure Plan P.3) -->
+    <!-- ======================================================== -->
+    <section class="py-14 bg-gradient-to-b from-slate-50 via-white to-white relative overflow-hidden border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Link matching the PDF screenshot: "Start Creating for Free" -->
+        <div class="text-center mb-8">
+          <a href="cv-maker.html" class="inline-flex items-center gap-2 text-xl sm:text-2xl font-black text-emerald-600 hover:text-emerald-700 transition group">
+            <span class="border-b-2 border-emerald-500 pb-0.5">Start Creating for Free</span>
+            <i class="fa-solid fa-arrow-right text-base group-hover:translate-x-1.5 transition duration-200"></i>
+          </a>
+        </div>
+
+        <!-- Grand Editor Browser Window Mockup -->
+        <div class="max-w-5xl mx-auto rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-2xl overflow-hidden bg-slate-100/90">
+          
+          <!-- Browser Top Chrome Bar -->
+          <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+              <div class="hidden sm:flex items-center gap-2 ml-3 text-slate-400 text-xs">
+                <i class="fa-solid fa-chevron-left"></i>
+                <i class="fa-solid fa-chevron-right"></i>
+              </div>
+            </div>
+
+            <!-- Address Bar -->
+            <div class="flex-1 max-w-md bg-white border border-slate-200 rounded-lg px-3 py-1 flex items-center justify-center gap-2 text-[11px] text-slate-500 shadow-sm">
+              <i class="fa-solid fa-lock text-[10px] text-slate-400"></i>
+              <span class="font-mono text-slate-600">app.foyedmaker.com/editor/business-proposal</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-slate-400 text-xs">
+              <i class="fa-solid fa-arrow-up-right-from-square hidden sm:inline"></i>
+              <i class="fa-solid fa-plus hidden sm:inline"></i>
+            </div>
+          </div>
+
+          <!-- Editor Sub-Header (Document Meta Bar) -->
+          <div class="bg-white px-4 sm:px-6 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-bars text-slate-400"></i>
+              <div>
+                <span class="font-extrabold text-slate-800">Business Proposal Template UK</span>
+                <span class="text-[10px] text-slate-400 ml-2 hidden md:inline">Draft • ৳0.00 • All documents • Updated 4 minutes ago</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button class="px-2.5 py-1 text-slate-600 hover:bg-slate-100 rounded-lg text-xs font-semibold">Manage</button>
+              <button class="px-2.5 py-1 text-slate-600 hover:bg-slate-100 rounded-lg text-xs font-semibold">Invite</button>
+              <a href="cv-maker.html" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                <span>Send</span>
+              </a>
+              <button class="text-slate-400 hover:text-slate-600 px-1"><i class="fa-regular fa-circle-question"></i></button>
+            </div>
+          </div>
+
+          <!-- Formatting Ribbon Toolbar -->
+          <div class="bg-slate-50/90 px-4 sm:px-6 py-2 border-b border-slate-200 flex items-center gap-2 sm:gap-4 overflow-x-auto text-xs text-slate-600">
+            <button class="px-2.5 py-1 rounded bg-white border border-slate-200 font-bold flex items-center gap-1 shrink-0 text-slate-800 shadow-sm">
+              <i class="fa-solid fa-plus text-[10px] text-brand-600"></i> Document
+            </button>
+            <div class="h-4 w-px bg-slate-200 shrink-0"></div>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 shrink-0 font-medium">Heading 1 <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i></span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 shrink-0 font-medium font-sans">Poppins <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i></span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 shrink-0 font-medium">45</span>
+            <div class="h-4 w-px bg-slate-200 shrink-0"></div>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="w-6 h-6 flex items-center justify-center font-bold text-slate-800 hover:bg-slate-200 rounded cursor-pointer">B</span>
+              <span class="w-6 h-6 flex items-center justify-center italic text-slate-800 hover:bg-slate-200 rounded cursor-pointer">I</span>
+              <span class="w-6 h-6 flex items-center justify-center underline text-slate-800 hover:bg-slate-200 rounded cursor-pointer">U</span>
+              <span class="w-6 h-6 flex items-center justify-center font-bold text-purple-600 hover:bg-slate-200 rounded cursor-pointer">A</span>
+            </div>
+            <div class="h-4 w-px bg-slate-200 shrink-0"></div>
+            <div class="flex items-center gap-2 shrink-0 text-slate-500">
+              <i class="fa-solid fa-align-left"></i>
+              <i class="fa-solid fa-list-ul"></i>
+              <i class="fa-solid fa-table"></i>
+              <i class="fa-regular fa-image"></i>
+            </div>
+          </div>
+
+          <!-- 3-Column Editor Workplace -->
+          <div class="grid grid-cols-12 bg-slate-100 min-h-[460px]">
+            
+            <!-- Left Thumbnail Strip (2 Cols) -->
+            <div class="hidden md:block col-span-2 bg-white border-r border-slate-200 p-3 space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 pb-1 border-b border-slate-100">
+                <span>Pages (3)</span>
+                <i class="fa-solid fa-chevron-up text-[10px]"></i>
+              </div>
+              
+              <!-- Thumb 1 (Active) -->
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold text-slate-400">1</span>
+                <div class="p-1 rounded-lg border-2 border-brand-500 bg-slate-50 shadow-sm cursor-pointer">
+                  <div class="aspect-[3/4] bg-gradient-to-br from-purple-800 to-indigo-900 rounded p-1.5 flex flex-col justify-between text-[6px] text-white overflow-hidden">
+                    <span class="font-bold">FM</span>
+                    <span class="font-black leading-tight">Proposal UK</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thumb 2 -->
+              <div class="space-y-1 opacity-70 hover:opacity-100 transition cursor-pointer">
+                <span class="text-[10px] font-bold text-slate-400">2</span>
+                <div class="p-1 rounded-lg border border-slate-200 bg-white shadow-sm">
+                  <div class="aspect-[3/4] p-1.5 space-y-1">
+                    <div class="h-1 w-3/4 bg-slate-300 rounded"></div>
+                    <div class="h-0.5 w-full bg-slate-200 rounded"></div>
+                    <div class="h-0.5 w-full bg-slate-200 rounded"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thumb 3 -->
+              <div class="space-y-1 opacity-70 hover:opacity-100 transition cursor-pointer">
+                <span class="text-[10px] font-bold text-slate-400">3</span>
+                <div class="p-1 rounded-lg border border-slate-200 bg-white shadow-sm">
+                  <div class="aspect-[3/4] p-1.5 space-y-1">
+                    <div class="h-1 w-1/2 bg-slate-300 rounded"></div>
+                    <div class="h-0.5 w-full bg-slate-200 rounded"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Document Canvas (7 Cols on desktop, 12 on mobile) -->
+            <div class="col-span-12 md:col-span-7 p-4 sm:p-8 flex items-center justify-center overflow-hidden bg-slate-200/60">
+              
+              <!-- Active Document Sheet: Replicating Page 3 Proposal Design -->
+              <div class="bg-white w-full max-w-lg aspect-[4/5] rounded-xl shadow-2xl overflow-hidden relative border border-slate-200 flex flex-col justify-between">
+                
+                <!-- Purple & Gold Diagonal Split Accent with Photo -->
+                <div class="relative h-3/5 bg-gradient-to-br from-purple-900 via-indigo-950 to-slate-900 overflow-hidden">
+                  <!-- Diagonal yellow/gold color cut -->
+                  <div class="absolute -top-12 -right-12 w-48 h-48 bg-gradient-to-bl from-amber-400 to-amber-500 rotate-45 transform pointer-events-none opacity-90"></div>
+                  
+                  <!-- Representative team photo area -->
+                  <div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-40" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80');"></div>
+
+                  <!-- Document Header & Logo Badge -->
+                  <div class="relative z-10 p-5 flex items-start justify-between">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md text-white text-xs font-bold border border-white/20">
+                      <i class="fa-solid fa-file-contract text-emerald-400"></i>
+                      <span>FoyedMaker</span>
+                    </div>
+
+                    <!-- Mini Contextual Action Tooltip -->
+                    <div class="hidden sm:flex items-center gap-2 bg-slate-900/90 text-white text-[10px] px-2.5 py-1 rounded-lg border border-slate-700 shadow-lg">
+                      <i class="fa-regular fa-comment hover:text-brand-400 cursor-pointer"></i>
+                      <i class="fa-solid fa-lock hover:text-brand-400 cursor-pointer"></i>
+                      <i class="fa-solid fa-gear hover:text-brand-400 cursor-pointer"></i>
+                      <i class="fa-regular fa-trash-can hover:text-rose-400 cursor-pointer"></i>
+                    </div>
+                  </div>
+
+                  <!-- Main Heading on Document Canvas -->
+                  <div class="absolute bottom-5 left-5 right-5 z-10 text-white space-y-1">
+                    <div class="inline-block px-1 bg-brand-500/30 border border-brand-400/50 rounded text-[9px] font-mono text-purple-200">
+                      [Proposal Title Block]
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black tracking-tight leading-tight">
+                      Business Proposal Template <br />
+                      for <span class="text-amber-300 font-extrabold">[Client.Company]</span>
+                    </h2>
+                  </div>
+                </div>
+
+                <!-- Lower White Section -->
+                <div class="p-5 space-y-3 bg-white">
+                  <div class="space-y-1.5">
+                    <div class="h-2 w-3/4 bg-slate-200 rounded"></div>
+                    <div class="h-2 w-full bg-slate-100 rounded"></div>
+                    <div class="h-2 w-5/6 bg-slate-100 rounded"></div>
+                  </div>
+                  <div class="pt-2 flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-100 font-medium">
+                    <span>Prepared by: Foyed Agency</span>
+                    <span>Valid until: December 2026</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Right Inspector Sidebar (3 Cols) -->
+            <div class="hidden md:block col-span-3 bg-white border-l border-slate-200 p-4 space-y-4 text-xs">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                <span class="font-extrabold text-slate-800">Header and Footer</span>
+                <i class="fa-solid fa-xmark text-slate-400 cursor-pointer"></i>
+              </div>
+
+              <!-- Typography Group -->
+              <div class="space-y-2">
+                <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Typography</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-600">Color</span>
+                  <span class="w-4 h-4 rounded-full bg-black border border-slate-300 inline-block"></span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-600">Font size</span>
+                  <span class="font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded">11</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-600">Text style</span>
+                  <div class="flex gap-1 font-bold">
+                    <span class="px-1.5 py-0.5 bg-slate-100 rounded">B</span>
+                    <span class="px-1.5 py-0.5 bg-slate-100 rounded italic">I</span>
+                    <span class="px-1.5 py-0.5 bg-slate-100 rounded underline">U</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-600">Line spacing</span>
+                  <span class="font-bold text-slate-800">1.5</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-600">Text alignment</span>
+                  <div class="flex gap-1.5 text-slate-500">
+                    <i class="fa-solid fa-align-left text-brand-600"></i>
+                    <i class="fa-solid fa-align-center"></i>
+                    <i class="fa-solid fa-align-right"></i>
+                    <i class="fa-solid fa-align-justify"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Header & Footer Toggles -->
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Header</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-600">Show border</span>
+                  <span class="w-7 h-4 bg-slate-200 rounded-full inline-block relative">
+                    <span class="w-3 h-3 bg-white rounded-full absolute left-0.5 top-0.5 shadow"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Border</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-600">Border type</span>
+                  <span class="font-semibold text-slate-700">Standard</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-600">Border style</span>
+                  <span class="text-emerald-600 font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-check text-[10px]"></i> Solid
+                  </span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- POPULAR MAKER TOOLS (Exact P.3 Clean Grid + Deep Filter) -->
+    <!-- ======================================================== -->
+    <section id="popular-tools" class="py-20 bg-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Popular Maker Tools
+          </h2>
+          <p class="text-sm sm:text-base text-slate-500">
+            Select a maker tool to start creating customized documents online in minutes.
+          </p>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- 2-COLUMN POPULAR TOOLS GRID (Exact P.3 Layout)          -->
+        <!-- ====================================================== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto mb-14">
+          
+          <!-- 1. CV Maker -->
+          <a href="cv-maker.html" class="flex items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-500 hover:shadow-md transition duration-200 group">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-brand-50 text-slate-700 group-hover:text-brand-600 flex items-center justify-center text-xl transition">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 group-hover:text-brand-600 transition">CV Maker</h3>
+              <p class="text-xs text-slate-400 group-hover:text-brand-600 flex items-center gap-1 transition">
+                <span>Create online</span>
+                <i class="fa-solid fa-arrow-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </p>
+            </div>
+          </a>
+
+          <!-- 2. Letter Maker -->
+          <a href="letter-maker.html" class="flex items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-purple-500 hover:shadow-md transition duration-200 group">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-purple-50 text-slate-700 group-hover:text-purple-600 flex items-center justify-center text-xl transition">
+              <i class="fa-regular fa-envelope"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 group-hover:text-purple-600 transition">Letter Maker</h3>
+              <p class="text-xs text-slate-400 group-hover:text-purple-600 flex items-center gap-1 transition">
+                <span>Create online</span>
+                <i class="fa-solid fa-arrow-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </p>
+            </div>
+          </a>
+
+          <!-- 3. Agreement Maker -->
+          <a href="templates.html?cat=agreement" class="flex items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-amber-500 hover:shadow-md transition duration-200 group">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-amber-50 text-slate-700 group-hover:text-amber-600 flex items-center justify-center text-xl transition">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 group-hover:text-amber-600 transition">Agreement Maker</h3>
+              <p class="text-xs text-slate-400 group-hover:text-amber-600 flex items-center gap-1 transition">
+                <span>Create online</span>
+                <i class="fa-solid fa-arrow-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </p>
+            </div>
+          </a>
+
+          <!-- 4. Invoice Maker -->
+          <a href="invoice-maker.html" class="flex items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-teal-500 hover:shadow-md transition duration-200 group">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-teal-50 text-slate-700 group-hover:text-teal-600 flex items-center justify-center text-xl transition">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 group-hover:text-teal-600 transition">Invoice Maker</h3>
+              <p class="text-xs text-slate-400 group-hover:text-teal-600 flex items-center gap-1 transition">
+                <span>Create online</span>
+                <i class="fa-solid fa-arrow-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </p>
+            </div>
+          </a>
+
+          <!-- 5. Form Maker -->
+          <a href="templates.html" class="flex items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-blue-500 hover:shadow-md transition duration-200 group">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-blue-50 text-slate-700 group-hover:text-blue-600 flex items-center justify-center text-xl transition">
+              <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 group-hover:text-blue-600 transition">Form Maker</h3>
+              <p class="text-xs text-slate-400 group-hover:text-blue-600 flex items-center gap-1 transition">
+                <span>Create online</span>
+                <i class="fa-solid fa-arrow-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </p>
+            </div>
+          </a>
+
+          <!-- 6. Resume Maker -->
+          <a href="cv-maker.html" class="flex items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-rose-500 hover:shadow-md transition duration-200 group">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-rose-50 text-slate-700 group-hover:text-rose-600 flex items-center justify-center text-xl transition">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 group-hover:text-rose-600 transition">Resume Maker</h3>
+              <p class="text-xs text-slate-400 group-hover:text-rose-600 flex items-center gap-1 transition">
+                <span>Create online</span>
+                <i class="fa-solid fa-arrow-right text-[10px] opacity-0 group-hover:opacity-100 transition-opacity"></i>
+              </p>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Category Filter Pills for Extended Features -->
+        <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mb-10 pt-6 border-t border-slate-100">
+          <button class="tool-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-md shadow-brand-500/20 transition" data-category="all">
+            All Extended Tools (12+)
+          </button>
+          <button class="tool-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-category="career">
+            Career & CV
+          </button>
+          <button class="tool-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-category="business">
+            Invoicing & Finance
+          </button>
+          <button class="tool-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-category="letters">
+            Letters & HR
+          </button>
+          <button class="tool-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-category="legal">
+            Agreements & Forms
+          </button>
+        </div>
+
+        <!-- Extended Tools Grid (Detailed Cards) -->
+        <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Tool 1: CV Maker -->
+          <div id="cv-maker" class="tool-card motion-reveal-up motion-card-lift group bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm card-hover-effect relative overflow-hidden" data-category="career">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-600 to-indigo-500"></div>
+            
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-50 to-brand-100 text-brand-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition duration-300">
+                <i class="fa-solid fa-address-card"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-brand-50 text-brand-700 border border-brand-200">
+                ⭐ Most Popular
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-brand-600 transition mb-2">
+              CV & Resume Maker
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Build modern, recruiter-approved, and ATS-compliant CVs & resumes. Switch layouts in real-time with automatic section re-ordering.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-600 font-medium mb-7">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>ATS-friendly layouts (Classic, Modern, Creative)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Pre-written skill bullet points & career goals</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Instant PDF & editable DOCX export</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">
+                <i class="fa-regular fa-clock text-brand-500 mr-1"></i> ~3 mins setup
+              </span>
+              <a href="cv-maker.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-md shadow-brand-500/20 group-hover:shadow-lg transition">
+                <span>Create CV Now</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tool 2: Letter Maker -->
+          <div id="letter-maker" class="tool-card motion-reveal-up motion-card-lift group bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm card-hover-effect relative overflow-hidden" data-category="letters">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-purple-600 to-pink-500"></div>
+
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 text-purple-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition duration-300">
+                <i class="fa-solid fa-envelope-open-text"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-50 text-purple-700 border border-purple-200">
+                ✉️ Essential HR
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-purple-600 transition mb-2">
+              Letter & Application Maker
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Draft formal job applications, leave requests, resignation letters, and official memos with polished formal tone templates.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-600 font-medium mb-7">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Job, Leave, Joining & Resignation letters</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Smart tone adjustments & official salutations</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Company letterhead styling & signature block</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">
+                <i class="fa-regular fa-clock text-purple-500 mr-1"></i> ~2 mins setup
+              </span>
+              <a href="letter-maker.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-md shadow-purple-500/20 group-hover:shadow-lg transition">
+                <span>Draft Letter</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tool 3: Invoice Maker -->
+          <div id="invoice-maker" class="tool-card motion-reveal-up motion-card-lift group bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm card-hover-effect relative overflow-hidden" data-category="business">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyan-500 to-emerald-500"></div>
+
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-50 to-teal-100 text-cyan-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition duration-300">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-50 text-cyan-700 border border-cyan-200">
+                💰 Business Ready
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-cyan-600 transition mb-2">
+              Invoice & Receipt Maker
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Create professional invoices, cash memos, quotations, and money receipts. Includes auto item totals, VAT/taxes, and discount calculations.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-600 font-medium mb-7">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Automated math (Qty × Rate + Tax - Discount)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Supports BDT (৳), USD ($), EUR (€), GBP (£)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Print-ready PDF with payment QR code slots</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">
+                <i class="fa-regular fa-clock text-cyan-500 mr-1"></i> ~2 mins setup
+              </span>
+              <a href="invoice-maker.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-md shadow-teal-500/20 group-hover:shadow-lg transition">
+                <span>Generate Invoice</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tool 4: Agreement & Contract Maker -->
+          <div id="agreement-maker" class="tool-card motion-reveal-up motion-card-lift group bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm card-hover-effect relative overflow-hidden" data-category="legal">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 to-orange-500"></div>
+
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-100 text-amber-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition duration-300">
+                <i class="fa-solid fa-handshake"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">
+                ⚖️ Legal Drafts
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-amber-600 transition mb-2">
+              Agreement & Contract Maker
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              House rent agreements, partnership deeds, service contracts, and NDAs. Fill party terms and generate clean printable drafts.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-600 font-medium mb-7">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>House rent, flat rent & shop tenancy clauses</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Standard legal terminology & signature lines</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Download as editable DOCX to modify clauses</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">
+                <i class="fa-regular fa-clock text-amber-500 mr-1"></i> ~4 mins setup
+              </span>
+              <a href="templates.html?cat=agreement" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-md shadow-amber-500/20 group-hover:shadow-lg transition">
+                <span>Draft Contract</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tool 5: Certificate Maker -->
+          <div class="tool-card motion-reveal-up motion-card-lift group bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm card-hover-effect relative overflow-hidden" data-category="career">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-500 to-pink-500"></div>
+
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-50 to-pink-100 text-rose-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition duration-300">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200">
+                🎖️ Recognition
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-rose-600 transition mb-2">
+              Certificate Maker
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Create professional certificates for student achievements, employee appreciation, internships, and course completion.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-600 font-medium mb-7">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Elegant certificate borders, badges & seals</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Custom authority names, signatures & dates</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>High-resolution PDF suitable for 300 DPI printing</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">
+                <i class="fa-regular fa-clock text-rose-500 mr-1"></i> ~2 mins setup
+              </span>
+              <a href="templates.html?cat=certificate" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md shadow-rose-500/20 group-hover:shadow-lg transition">
+                <span>Design Certificate</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tool 6: Form Maker -->
+          <div id="form-maker" class="tool-card motion-reveal-up motion-card-lift group bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm card-hover-effect relative overflow-hidden" data-category="legal">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 text-blue-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition duration-300">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-700 border border-blue-200">
+                📋 Forms
+              </span>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-blue-600 transition mb-2">
+              Form & Survey Maker
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Generate structured registration forms, admission sheets, feedback polls, and membership application papers.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-600 font-medium mb-7">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Admission, feedback, registration & survey formats</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>Checkbox grids, table entries & photo boxes</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span>A4 ready-to-print margins & bleed safety</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">
+                <i class="fa-regular fa-clock text-blue-500 mr-1"></i> ~3 mins setup
+              </span>
+              <a href="templates.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 group-hover:shadow-lg transition">
+                <span>Build Form</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- HOW FOYED MAKER WORKS (Sequential 5 Steps from Plan P.3) -->
+    <!-- ======================================================== -->
+    <section id="how-it-works" class="py-20 bg-slate-50 relative overflow-hidden">
+      <!-- Glow effect -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-gradient-to-r from-brand-300/10 via-purple-300/10 to-transparent blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3 motion-reveal-up">
+          <span class="text-xs font-bold text-brand-600 uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+            Streamlined Process
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            How Foyed Maker Works
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600">
+            From empty idea to a finished, beautiful PDF or Word document in five effortless steps.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5" data-motion="stagger">
+          
+          <!-- Step 1 -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative group hover:-translate-y-1 transition duration-300 motion-reveal-up motion-card-lift">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-brand-600 font-black text-lg flex items-center justify-center mb-4 group-hover:bg-brand-600 group-hover:text-white transition duration-300">
+              1
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900 mb-1.5">Choose a maker tool</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Select CV, letter, invoice, agreement, form, or certificate.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative group hover:-translate-y-1 transition duration-300 motion-reveal-up motion-card-lift">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 font-black text-lg flex items-center justify-center mb-4 group-hover:bg-purple-600 group-hover:text-white transition duration-300">
+              2
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900 mb-1.5">Enter your information</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Complete the required fields with assisted guidance & samples.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative group hover:-translate-y-1 transition duration-300 motion-reveal-up motion-card-lift">
+            <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 font-black text-lg flex items-center justify-center mb-4 group-hover:bg-cyan-600 group-hover:text-white transition duration-300">
+              3
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900 mb-1.5">Customize your design</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Fine-tune colors, fonts, margins, layouts, and templates.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative group hover:-translate-y-1 transition duration-300 motion-reveal-up motion-card-lift">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 font-black text-lg flex items-center justify-center mb-4 group-hover:bg-amber-600 group-hover:text-white transition duration-300">
+              4
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900 mb-1.5">Preview your document</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Check real-time formatting, alignment, and appearance live.
+            </p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative group hover:-translate-y-1 transition duration-300 motion-reveal-up motion-card-lift">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 font-black text-lg flex items-center justify-center mb-4 group-hover:bg-emerald-600 group-hover:text-white transition duration-300">
+              5
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900 mb-1.5">Download your document</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Export in crisp PDF, Word (DOCX), or send directly to print.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TEMPLATES SHOWCASE SECTION                               -->
+    <!-- ======================================================== -->
+    <section id="templates" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="text-xs font-bold text-brand-600 uppercase tracking-wider bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+              Hand-Crafted Presets
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Curated Professional Templates
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+              Designed for readability, aesthetics, and high compliance standards.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <a href="cv-template.html" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:border-brand-500 hover:text-brand-600 font-bold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-file-lines text-xs text-brand-600"></i>
+              <span>View A4 Output Preview</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Template Cards Showcase -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Template 1: Classic Modern CV -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 group hover:shadow-xl transition duration-300">
+            <div class="aspect-[3/4] bg-white rounded-xl shadow-inner border border-slate-200 p-4 flex flex-col justify-between overflow-hidden relative group-hover:border-brand-400 transition">
+              <div class="space-y-3">
+                <div class="h-3 w-1/3 bg-brand-600 rounded"></div>
+                <div class="h-2 w-1/2 bg-slate-300 rounded"></div>
+                <div class="border-t border-slate-100 my-2"></div>
+                <div class="h-2 w-full bg-slate-200 rounded"></div>
+                <div class="h-2 w-5/6 bg-slate-200 rounded"></div>
+                <div class="h-2 w-4/6 bg-slate-100 rounded"></div>
+              </div>
+              
+              <div class="space-y-2">
+                <div class="h-2 w-1/4 bg-brand-400 rounded"></div>
+                <div class="h-2 w-full bg-slate-100 rounded"></div>
+                <div class="h-2 w-3/4 bg-slate-100 rounded"></div>
+              </div>
+
+              <div class="absolute inset-0 bg-brand-900/60 opacity-0 group-hover:opacity-100 backdrop-blur-sm transition duration-300 flex items-center justify-center gap-3 p-4">
+                <a href="cv-maker.html" class="px-4 py-2 bg-white text-slate-900 text-xs font-bold rounded-lg shadow-md hover:bg-brand-50">
+                  Use This Template
+                </a>
+              </div>
+            </div>
+            <div class="pt-4 flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-slate-800">Executive CV Template</h4>
+                <p class="text-xs text-slate-500">Corporate & Technical Roles</p>
+              </div>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                Free
+              </span>
+            </div>
+          </div>
+
+          <!-- Template 2: Minimalist Clean Invoice -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 group hover:shadow-xl transition duration-300">
+            <div class="aspect-[3/4] bg-white rounded-xl shadow-inner border border-slate-200 p-4 flex flex-col justify-between overflow-hidden relative group-hover:border-cyan-400 transition">
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <div class="h-4 w-1/4 bg-slate-800 rounded"></div>
+                  <div class="h-3 w-16 bg-cyan-500 rounded"></div>
+                </div>
+                <div class="border-t border-slate-100 my-2"></div>
+                <div class="grid grid-cols-4 gap-1">
+                  <div class="h-2 bg-slate-200 rounded"></div>
+                  <div class="h-2 bg-slate-200 rounded"></div>
+                  <div class="h-2 bg-slate-200 rounded"></div>
+                  <div class="h-2 bg-slate-200 rounded"></div>
+                </div>
+                <div class="h-2 w-full bg-slate-100 rounded"></div>
+                <div class="h-2 w-full bg-slate-100 rounded"></div>
+              </div>
+
+              <div class="flex justify-end">
+                <div class="w-1/3 space-y-1">
+                  <div class="h-2 bg-slate-200 rounded"></div>
+                  <div class="h-3 bg-cyan-600 rounded"></div>
+                </div>
+              </div>
+
+              <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 backdrop-blur-sm transition duration-300 flex items-center justify-center gap-3 p-4">
+                <a href="cv-maker.html" class="px-4 py-2 bg-white text-slate-900 text-xs font-bold rounded-lg shadow-md hover:bg-cyan-50">
+                  Use This Template
+                </a>
+              </div>
+            </div>
+            <div class="pt-4 flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-slate-800">Clean Freelance Invoice</h4>
+                <p class="text-xs text-slate-500">Agencies & Solo Professionals</p>
+              </div>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                Free
+              </span>
+            </div>
+          </div>
+
+          <!-- Template 3: Formal Corporate Letter -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 group hover:shadow-xl transition duration-300">
+            <div class="aspect-[3/4] bg-white rounded-xl shadow-inner border border-slate-200 p-4 flex flex-col justify-between overflow-hidden relative group-hover:border-purple-400 transition">
+              <div class="space-y-2">
+                <div class="h-4 w-1/3 bg-purple-700 rounded mb-4"></div>
+                <div class="h-2 w-1/4 bg-slate-300 rounded"></div>
+                <div class="h-2 w-1/3 bg-slate-300 rounded"></div>
+                <div class="border-t border-slate-100 my-2"></div>
+                <div class="h-2 w-full bg-slate-200 rounded"></div>
+                <div class="h-2 w-full bg-slate-200 rounded"></div>
+                <div class="h-2 w-4/5 bg-slate-200 rounded"></div>
+                <div class="h-2 w-full bg-slate-100 rounded"></div>
+              </div>
+
+              <div class="w-1/4 space-y-1">
+                <div class="h-2 bg-slate-300 rounded"></div>
+                <div class="h-1.5 bg-slate-200 rounded"></div>
+              </div>
+
+              <div class="absolute inset-0 bg-purple-900/60 opacity-0 group-hover:opacity-100 backdrop-blur-sm transition duration-300 flex items-center justify-center gap-3 p-4">
+                <a href="cv-maker.html" class="px-4 py-2 bg-white text-slate-900 text-xs font-bold rounded-lg shadow-md hover:bg-purple-50">
+                  Use This Template
+                </a>
+              </div>
+            </div>
+            <div class="pt-4 flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-slate-800">Formal Job Application</h4>
+                <p class="text-xs text-slate-500">Official Letterhead Style</p>
+              </div>
+              <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
+                Popular
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- PRICING SECTION (Tailored to Roadmap / Freemium Plan)    -->
+    <!-- ======================================================== -->
+    <section id="pricing" class="py-20 bg-slate-50 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs font-bold text-brand-600 uppercase tracking-wider bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+            Simple & Transparent
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Fair Pricing for Everyone
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600">
+            Start completely free. Upgrade anytime when you need limitless documents and full exports.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          
+          <!-- Free Plan -->
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between motion-card-lift hover:border-brand-300 transition duration-300">
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900">Free Plan</h3>
+                <p class="text-xs text-slate-500 mt-1">Best for quick one-off document creation</p>
+              </div>
+              
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-black text-slate-900">৳0</span>
+                <span class="text-xs text-slate-400 font-semibold">/ forever free</span>
+              </div>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-500"></i>
+                  <span>Access to basic maker tools</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-500"></i>
+                  <span>Standard CV & letter templates</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-500"></i>
+                  <span>Standard quality PDF download</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-slate-400">
+                  <i class="fa-solid fa-xmark text-slate-300"></i>
+                  <span>Editable Word (DOCX) export</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-slate-400">
+                  <i class="fa-solid fa-xmark text-slate-300"></i>
+                  <span>Cloud document library</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-8">
+              <a href="cv-maker.html" class="block w-full py-3 text-center rounded-xl font-bold text-sm bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+                Start for Free
+              </a>
+            </div>
+          </div>
+
+          <!-- Premium Plan -->
+          <div class="bg-gradient-to-b from-brand-900 via-indigo-900 to-slate-950 text-white rounded-3xl p-8 shadow-2xl relative flex flex-col justify-between transform md:-translate-y-2 border border-brand-500/40 motion-card-lift motion-pulse-glow">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-pink-500 text-white px-4 py-1 rounded-full text-xs font-black tracking-wide shadow-md">
+              RECOMMENDED
+            </div>
+
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-xl font-bold text-white">Premium Pro</h3>
+                <p class="text-xs text-indigo-200 mt-1">For job seekers, freelancers & professionals</p>
+              </div>
+
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-black text-white">৳199</span>
+                <span class="text-xs text-indigo-300 font-semibold">/ month</span>
+              </div>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-indigo-100">
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400"></i>
+                  <span>All 12+ categories & maker tools</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400"></i>
+                  <span>Unlimited PDF & Word (DOCX) exports</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400"></i>
+                  <span>All premium modern designs & ATS templates</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400"></i>
+                  <span>Auto-save & cloud document storage</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400"></i>
+                  <span>No watermark & no ads</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-8">
+              <a href="dashboard.html" class="block w-full py-3.5 text-center rounded-xl font-bold text-sm bg-gradient-to-r from-brand-500 to-purple-500 hover:from-brand-600 hover:to-purple-600 text-white shadow-lg shadow-brand-500/40 transition">
+                Upgrade to Pro
+              </a>
+            </div>
+          </div>
+
+          <!-- Business Plan -->
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between motion-card-lift hover:border-brand-300 transition duration-300">
+            <div class="space-y-6">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900">Business Team</h3>
+                <p class="text-xs text-slate-500 mt-1">For small companies, agencies & organizations</p>
+              </div>
+
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-black text-slate-900">৳999</span>
+                <span class="text-xs text-slate-400 font-semibold">/ month</span>
+              </div>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-500"></i>
+                  <span>Up to 10 team seats & shared workspace</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-500"></i>
+                  <span>Custom company branding & custom letterheads</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-500"></i>
+                  <span>Bulk invoice & receipt generation</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-500"></i>
+                  <span>Priority email & WhatsApp customer support</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-8">
+              <a href="dashboard.html" class="block w-full py-3 text-center rounded-xl font-bold text-sm bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+                Contact Sales
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- CTA BANNER WITH COLOR LAYER                              -->
+    <!-- ======================================================== -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-r from-brand-700 via-indigo-700 to-purple-800 p-8 sm:p-14 text-white relative overflow-hidden shadow-2xl">
+          
+          <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+          <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-purple-500/20 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-2xl space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
+              Create Your First Document Today
+            </h2>
+            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              Join thousands of students, job seekers, and business owners creating spotless documents on Foyed Maker.
+            </p>
+            <div class="pt-4 flex flex-col sm:flex-row gap-4">
+              <a href="cv-maker.html" class="px-8 py-3.5 rounded-xl bg-white text-brand-700 hover:bg-indigo-50 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                <span>Start Creating Now</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#pricing" class="px-7 py-3.5 rounded-xl bg-brand-800/60 hover:bg-brand-800 text-white font-bold text-sm border border-white/20 transition text-center">
+                Explore Pricing Plans
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- FOOTER                                                   -->
+  <!-- ======================================================== -->
+  <footer class="bg-slate-900 text-slate-400 text-xs sm:text-sm pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-purple-600 flex items-center justify-center text-white text-base font-bold shadow-md">
+              <i class="fa-solid fa-file-pen"></i>
+            </div>
+            <span class="text-xl font-black tracking-tight text-white">
+              Foyed<span class="text-indigo-400">Maker</span>
+            </span>
+          </a>
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+            Foyed Maker is your all-in-one interactive platform to create, customize, and export digital documents, CVs, letters, forms, and business invoices.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f text-xs"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition" aria-label="Twitter">
+              <i class="fa-brands fa-x-twitter text-xs"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-brand-600 hover:text-white flex items-center justify-center transition" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column: Popular Makers (/document-maker/) -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Document Makers</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="cv-maker.html" class="hover:text-white transition">CV & Resume Maker</a></li>
+            <li><a href="letter-maker.html" class="hover:text-white transition">Letter & Application</a></li>
+            <li><a href="invoice-maker.html" class="hover:text-white transition">Invoice & Receipt Maker</a></li>
+            <li><a href="templates.html?cat=agreement" class="hover:text-white transition">Agreement & Contract</a></li>
+            <li><a href="templates.html" class="hover:text-white transition">Form & Certificate Maker</a></li>
+            <li><a href="templates.html" class="hover:text-white transition text-brand-400">All 14 Maker Engines →</a></li>
+          </ul>
+        </div>
+
+        <!-- Column: Templates (/templates/) -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Template Library</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="cv-template.html" class="hover:text-white transition">CV Templates</a></li>
+            <li><a href="templates.html?cat=letter" class="hover:text-white transition">Letter Templates</a></li>
+            <li><a href="templates.html?cat=agreement" class="hover:text-white transition">Agreement Templates</a></li>
+            <li><a href="templates.html?cat=invoice" class="hover:text-white transition">Invoice Templates</a></li>
+            <li><a href="templates.html?cat=certificate" class="hover:text-white transition">Certificate Templates</a></li>
+            <li><a href="templates.html" class="hover:text-white transition text-brand-400">Browse All A4 Library →</a></li>
+          </ul>
+        </div>
+
+        <!-- Column: Resources & Blog (/blog/ & /pricing/) -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Platform & Guides</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#how-it-works" class="hover:text-white transition">How It Works</a></li>
+            <li><a href="#pricing" class="hover:text-white transition">Pricing Plans</a></li>
+            <li><a href="#popular-tools" class="hover:text-white transition">CV Writing Guides</a></li>
+            <li><a href="#popular-tools" class="hover:text-white transition">Business Document Guides</a></li>
+            <li><a href="#popular-tools" class="hover:text-white transition">Job Application Tips</a></li>
+          </ul>
+        </div>
+
+        <!-- Column: Account & Support (/my-account/ & /help/) -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Account & Support</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="login.html" class="hover:text-white transition">Sign In / Register</a></li>
+            <li><a href="dashboard.html" class="hover:text-white transition">My Account & Dashboard</a></li>
+            <li><a href="dashboard.html" class="hover:text-white transition">My Saved Documents</a></li>
+            <li><a href="#faq" class="hover:text-white transition">User Guide & FAQ</a></li>
+            <li><a href="cv-maker.html" class="hover:text-white transition">Download & Export Help</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Credits -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>© 2026 Foyed Maker. All rights reserved. Part of the Foyed Network.</p>
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-1.5 text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Systems Operational
+          </span>
+          <span>•</span>
+          <span>Made for Bangladesh & Global Users</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

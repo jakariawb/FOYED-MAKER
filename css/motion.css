@@ -1,0 +1,414 @@
+/**
+ * ====================================================================
+ * FOYED MAKER - Motion & Animation System (motion.css)
+ * High-performance, GPU-accelerated motion: scrolling reveal & moving animations.
+ * ====================================================================
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. CSS VARIABLES FOR MOTION TIMING & EASING                        */
+/* ------------------------------------------------------------------ */
+:root {
+  --motion-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --motion-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-duration-fast: 260ms;
+  --motion-duration-normal: 650ms;
+  --motion-duration-slow: 900ms;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. SCROLL REVEAL MOTION (BOTTOM TO UP & DIRECTIONS)                */
+/* ------------------------------------------------------------------ */
+
+/* Base state for scroll reveal elements (hidden before scrolled into view) */
+.scroll-reveal,
+.motion-reveal-up,
+.motion-reveal-down,
+.motion-reveal-left,
+.motion-reveal-right,
+.motion-reveal-scale,
+.motion-reveal-fade {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Bottom to Up Entrance (Pronounced 48px lift) */
+.motion-reveal-up,
+.scroll-reveal {
+  transform: translate3d(0, 48px, 0);
+}
+
+/* Downward entrance */
+.motion-reveal-down {
+  transform: translate3d(0, -40px, 0);
+}
+
+/* Slide in from left */
+.motion-reveal-left {
+  transform: translate3d(-45px, 0, 0);
+}
+
+/* Slide in from right */
+.motion-reveal-right {
+  transform: translate3d(45px, 0, 0);
+}
+
+/* Scale up zoom entrance */
+.motion-reveal-scale {
+  transform: scale3d(0.9, 0.9, 1) translate3d(0, 30px, 0);
+}
+
+/* Simple fade */
+.motion-reveal-fade {
+  transform: none;
+}
+
+/* Active state when scrolled into viewport (.is-visible) */
+.scroll-reveal.is-visible,
+.motion-reveal-up.is-visible,
+.motion-reveal-down.is-visible,
+.motion-reveal-left.is-visible,
+.motion-reveal-right.is-visible,
+.motion-reveal-scale.is-visible,
+.motion-reveal-fade.is-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1) !important;
+}
+
+/* Staggered Delay Utilities */
+.delay-75  { transition-delay: 75ms  !important; }
+.delay-100 { transition-delay: 100ms !important; }
+.delay-150 { transition-delay: 150ms !important; }
+.delay-200 { transition-delay: 200ms !important; }
+.delay-250 { transition-delay: 250ms !important; }
+.delay-300 { transition-delay: 300ms !important; }
+.delay-400 { transition-delay: 400ms !important; }
+.delay-500 { transition-delay: 500ms !important; }
+.delay-600 { transition-delay: 600ms !important; }
+.delay-700 { transition-delay: 700ms !important; }
+
+/* ------------------------------------------------------------------ */
+/* 3. CONTINUOUS MOVING MOTION (Floating, Drifting, Pulsing)          */
+/* ------------------------------------------------------------------ */
+
+/* Gentle vertical floating */
+@keyframes motionFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.motion-float {
+  animation: motionFloat 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.motion-float-slow {
+  animation: motionFloat 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.motion-float-delayed {
+  animation: motionFloat 5s ease-in-out 2s infinite;
+  will-change: transform;
+}
+
+/* Reverse floating */
+@keyframes motionFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+.motion-float-reverse {
+  animation: motionFloatReverse 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Multi-axis organic drifting */
+@keyframes motionDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(8px, -12px, 0) rotate(1.5deg);
+  }
+  50% {
+    transform: translate3d(-6px, -18px, 0) rotate(-1deg);
+  }
+  75% {
+    transform: translate3d(-10px, -6px, 0) rotate(1deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.motion-drift {
+  animation: motionDrift 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.motion-drift-slow {
+  animation: motionDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle Breathing Pulse Glow */
+@keyframes motionPulseGlow {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale3d(1, 1, 1);
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale3d(1.02, 1.02, 1);
+    box-shadow: 0 0 25px 6px rgba(79, 70, 229, 0.32);
+  }
+}
+
+.motion-pulse-glow {
+  animation: motionPulseGlow 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: transform, opacity, box-shadow;
+}
+
+/* Continuous gradient flow */
+@keyframes motionGradientX {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.motion-gradient-flow {
+  background-size: 240% 240% !important;
+  animation: motionGradientX 7s ease infinite;
+}
+
+/* Metallic Shimmer Sweep */
+@keyframes motionShimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  40%, 100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.motion-shimmer-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.motion-shimmer-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: motionShimmerSweep 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Micro Bounce for Scroll Indicators & Badges */
+@keyframes motionBounceSubtle {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+}
+
+.motion-bounce {
+  animation: motionBounceSubtle 2.8s ease infinite;
+}
+
+/* Slow rotating badge / sparkles */
+@keyframes motionSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.motion-spin-slow {
+  animation: motionSpinSlow 18s linear infinite;
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. INTERACTIVE CARD & BUTTON HOVER MOTIONS                         */
+/* ------------------------------------------------------------------ */
+
+/* Buttery smooth 3D lift on hover */
+.motion-card-lift {
+  transition: transform var(--motion-duration-fast) var(--motion-ease-spring),
+              box-shadow var(--motion-duration-fast) var(--motion-ease-spring),
+              border-color var(--motion-duration-fast) ease;
+  will-change: transform, box-shadow;
+}
+
+.motion-card-lift:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12),
+              0 8px 16px -6px rgba(15, 23, 42, 0.08);
+}
+
+/* Button spring press motion */
+.motion-btn-spring {
+  transition: transform 160ms var(--motion-ease-spring),
+              box-shadow 160ms var(--motion-ease-spring);
+  will-change: transform;
+}
+
+.motion-btn-spring:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.motion-btn-spring:active {
+  transform: translate3d(0, 1px, 0) scale3d(0.97, 0.97, 1);
+}
+
+/* Smooth Scrolling Track for Page */
+html.scroll-smooth,
+html {
+  scroll-behavior: smooth;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. FLOATING SCROLL TO TOP (BUTTON TO UP)                           */
+/* ------------------------------------------------------------------ */
+#scroll-to-top-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 12px 28px -5px rgba(79, 70, 229, 0.48), 0 6px 12px -4px rgba(79, 70, 229, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 24px, 0) scale(0.85);
+  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.38s ease,
+              box-shadow 0.25s ease;
+  will-change: transform, opacity;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#scroll-to-top-btn.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+#scroll-to-top-btn:hover {
+  transform: translate3d(0, -5px, 0) scale(1.08);
+  box-shadow: 0 18px 36px -4px rgba(79, 70, 229, 0.65), 0 0 25px 4px rgba(124, 58, 237, 0.4);
+}
+
+#scroll-to-top-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.95);
+}
+
+#scroll-to-top-btn i {
+  transition: transform 0.25s ease;
+}
+
+#scroll-to-top-btn:hover i {
+  transform: translateY(-4px);
+}
+
+/* Tooltip on hover */
+#scroll-to-top-btn::before {
+  content: 'Back to Top';
+  position: absolute;
+  right: 64px;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#scroll-to-top-btn:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. ACCESSIBILITY: RESPECT USER PREFERS-REDUCED-MOTION               */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .scroll-reveal,
+  .motion-reveal-up,
+  .motion-reveal-down,
+  .motion-reveal-left,
+  .motion-reveal-right,
+  .motion-reveal-scale,
+  .motion-reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
