@@ -353,7 +353,6 @@ input[type="radio"]:focus {
   break-inside: avoid;
   page-break-inside: avoid;
 }
-}
 
 #document-preview {
   width: 210mm;
@@ -513,6 +512,119 @@ input[type="radio"]:focus {
     page-break-inside: avoid !important;
   }
 }
+
+/* ========================================================
+   FOYED CANVA STUDIO (Step 1 Visual Template Editor)
+   ======================================================== */
+
+#canva-studio-shell.canva-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99990 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+#canva-studio-shell.canva-fullscreen #canva-workspace-body {
+  flex: 1;
+  min-height: 0;
+  height: auto !important;
+}
+
+#canva-a4-canvas {
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+  position: relative;
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.28);
+  transition: background-color 0.2s ease;
+}
+
+.canva-block {
+  position: relative;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: outline 0.12s ease;
+}
+
+.canva-block:hover {
+  outline: 1.5px dashed rgba(99, 102, 241, 0.55);
+  outline-offset: 3px;
+}
+
+.canva-block.canva-selected {
+  outline: 2px solid #4f46e5 !important;
+  outline-offset: 4px;
+}
+
+.canva-block[data-free="true"] {
+  cursor: move;
+}
+
+.canva-drag-pill {
+  position: absolute;
+  top: -32px;
+  right: 0;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
+  white-space: nowrap;
+}
+
+.canva-drag-pill button,
+.canva-drag-pill .canva-pill-drag {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e2e8f0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.canva-drag-pill button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.canva-drag-pill button[data-action="del"]:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.canva-resize-handle {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2.5px solid #4f46e5;
+  cursor: nwse-resize;
+  z-index: 65;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
 
 
 
