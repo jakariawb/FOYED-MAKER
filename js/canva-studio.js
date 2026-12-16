@@ -1492,6 +1492,23 @@
       saveTemplatesList(saved);
       studio.currentTemplateId = newEntry.id;
       renderTemplatesDrawer();
+
+      // Sync saved document to Django backend if available
+      fetch('http://127.0.0.1:8000/api/documents/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: customName,
+          doc_type: 'custom',
+          template_slug: studio.currentTemplateId,
+          accent: newEntry.accent,
+          bg: newEntry.bg,
+          font: newEntry.font,
+          padding: newEntry.padding,
+          html: newEntry.html
+        })
+      }).catch(() => {});
+
       if (typeof showToast === 'function') {
         showToast(`Saved "${customName}" under "My Saved" templates!`, 'success');
       }
@@ -1515,10 +1532,23 @@
     });
 
     // Export PDF / PNG / Print
+    function logExportToDjango(format, filename) {
+      fetch('http://127.0.0.1:8000/api/exports/log/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          format,
+          filename,
+          template_slug: studio.currentTemplateId
+        })
+      }).catch(() => {});
+    }
+
     document.getElementById('canva-download-pdf-btn')?.addEventListener('click', () => {
       deselectBlock();
       const titleInput = document.getElementById('canva-doc-title');
       const baseName = ((titleInput && titleInput.value.trim()) || 'Foyed_Template').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      logExportToDjango('pdf', `${baseName}.pdf`);
       if (typeof exportElementToPDF === 'function') {
         exportElementToPDF('canva-a4-canvas', `${baseName}.pdf`);
       } else {
@@ -1530,6 +1560,7 @@
       deselectBlock();
       const titleInput = document.getElementById('canva-doc-title');
       const baseName = ((titleInput && titleInput.value.trim()) || 'Foyed_Template').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      logExportToDjango('png', `${baseName}.png`);
       if (typeof exportElementToPNG === 'function') {
         exportElementToPNG('canva-a4-canvas', `${baseName}.png`);
       }
