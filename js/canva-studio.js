@@ -1572,12 +1572,15 @@
       if (!canvas) return window.print();
       const w = window.open('', '_blank');
       if (!w) return window.print();
+      const cssBase = new URL('css/tailwind.css', window.location.href).href;
+      const styleBase = new URL('css/style.css', window.location.href).href;
       w.document.write(`
         <!DOCTYPE html>
         <html>
         <head>
           <title>Print Template</title>
-          <script src="https://cdn.tailwindcss.com"><\/script>
+          <link rel="stylesheet" href="${cssBase}">
+          <link rel="stylesheet" href="${styleBase}">
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
           <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
           <style>@page { size: A4 portrait; margin: 0; } body { margin: 0; padding: 0; } .canva-ui-only { display: none !important; }</style>

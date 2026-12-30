@@ -99,14 +99,22 @@
 
     if (!elements.length) return;
 
-    // 1. Reveal elements that are ALREADY in the viewport on initial page load (hero section)
-    const winHeight = window.innerHeight || document.documentElement.clientHeight;
-    elements.forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < winHeight - 60 && rect.bottom > 0) {
-        el.classList.add('is-visible');
-      }
-    });
+    // 1. Reveal elements that are ALREADY in the viewport on initial page load & after layout/fonts settle
+    const revealVisibleInViewport = () => {
+      const winHeight = window.innerHeight || document.documentElement.clientHeight;
+      elements.forEach(el => {
+        if (!el.classList.contains('is-visible')) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < winHeight - 20 && rect.bottom > 0) {
+            el.classList.add('is-visible');
+          }
+        }
+      });
+    };
+
+    revealVisibleInViewport();
+    requestAnimationFrame(revealVisibleInViewport);
+    window.addEventListener('load', revealVisibleInViewport);
 
     // 2. IntersectionObserver for elements below the fold
     if ('IntersectionObserver' in window) {
@@ -118,8 +126,8 @@
           }
         });
       }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.08,
+        rootMargin: '0px 0px -20px 0px'
       });
 
       elements.forEach(el => {
@@ -127,22 +135,12 @@
           observer.observe(el);
         }
       });
+    } else {
+      elements.forEach(el => el.classList.add('is-visible'));
     }
 
     // 3. Robust Scroll Listener backup
-    const handleScrollReveal = () => {
-      const currentHeight = window.innerHeight || document.documentElement.clientHeight;
-      elements.forEach(el => {
-        if (!el.classList.contains('is-visible')) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < currentHeight - 40) {
-            el.classList.add('is-visible');
-          }
-        }
-      });
-    };
-
-    window.addEventListener('scroll', handleScrollReveal, { passive: true });
+    window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
   }
 
   /**

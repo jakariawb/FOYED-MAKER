@@ -8,6 +8,11 @@
   <meta name="description"
     content="Build your professional, ATS-friendly CV in 4 simple steps: Choose a Template, Enter Info, Customize & Preview, and Download.">
 
+  <!-- Compiled Stylesheets First (Instant Styled First Paint, Zero FOUC) -->
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,22 +23,11 @@
   <!-- Font Awesome 6 CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- html2pdf.js Bundle via CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-  <!-- Main Application Script (Tailwind Config) & PDF Exporter -->
-  <script src="js/main.js"></script>
-  <!-- Scroll Reveal & Interactive Motion Controller -->
-  <script src="js/motion.js"></script>
-  <script src="js/pdf-export.js"></script>
-
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
-  <!-- High-Performance Motion & Animation System -->
-  <link rel="stylesheet" href="css/motion.css">
+  <!-- Scripts (Deferred after CSS so render starts immediately) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/pdf-export.js" defer></script>
 </head>
 
 <body

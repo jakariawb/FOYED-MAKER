@@ -6,6 +6,11 @@
   <title>A4 Professional CV Template - Foyed Maker (PDF Export Ready)</title>
   <meta name="description" content="A4 size printable HTML/CSS template for a Professional CV. Targeted with #document-preview for pixel-perfect PDF export.">
   
+  <!-- Compiled Stylesheets First (Instant Styled First Paint, Zero FOUC) -->
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,22 +19,11 @@
   <!-- Font Awesome 6 CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- html2pdf.js Bundle via CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-  <!-- Main Application Script & PDF Export Utility -->
-  <script src="js/main.js"></script>
-  <!-- Scroll Reveal & Interactive Motion Controller -->
-  <script src="js/motion.js"></script>
-  <script src="js/pdf-export.js"></script>
-
-  <!-- Custom Stylesheet (A4 Specs & Print CSS) -->
-  <link rel="stylesheet" href="css/style.css">
-  <!-- High-Performance Motion & Animation System -->
-  <link rel="stylesheet" href="css/motion.css">
+  <!-- Scripts (Deferred after CSS) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/pdf-export.js" defer></script>
 </head>
 
 <body class="bg-slate-200/90 text-slate-800 font-sans antialiased min-h-screen">

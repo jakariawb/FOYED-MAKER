@@ -6,6 +6,11 @@
   <title>Invoice & Receipt Maker - Foyed Maker (/document-maker/invoice-maker/)</title>
   <meta name="description" content="Generate professional business invoices, receipts, and quotations online with instant auto-calculations and crisp A4 PDF export.">
 
+  <!-- Compiled Stylesheets First (Instant Styled First Paint, Zero FOUC) -->
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,21 +19,10 @@
   <!-- Font Awesome 6 CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- html2pdf.js CDN for PDF export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-  <!-- Application Configuration & Global Logic -->
-  <script src="js/main.js"></script>
-  <!-- Scroll Reveal & Interactive Motion Controller -->
-  <script src="js/motion.js"></script>
-
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
-  <!-- High-Performance Motion & Animation System -->
-  <link rel="stylesheet" href="css/motion.css">
+  <!-- Scripts (Deferred after CSS) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </head>
 
 <body class="bg-slate-50/80 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
